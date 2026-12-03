@@ -81,7 +81,6 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 | Page | Where | What's missing |
 |---|---|---|
 | Home | Voices marquee (`#voices`) | **The Dhruvi, Koushik and Vijay cards are still placeholder cards.** Their quotes are dummy text, not real testimonials, and they show a "Placeholder quote" tag. If we get their real testimonials, put the quote in, remove the tag (`.tq-ph`) and add the `tq--real` class. **If we don't have their testimonials, delete these three cards completely. Don't go live with placeholder quotes.** |
-| Programmes | LinkedIn Marathon card (`#all`) | `[Dates]` |
 | Programmes | FAQ "What if I can't attend a Saturday?" | `[Recordings are available for [how long]…]` (needs the real policy) |
 | Personal Branding Cohort | Calendar (`#happens`) | 8 × `[Session topic]`, one for each Saturday session |
 
