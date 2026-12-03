@@ -73,6 +73,7 @@ All video tiles are design placeholders right now. Each one shows a play button,
 | Programmes | Stories (`#stories`, `.vid`) | Mohammed's story | 1:24 |
 | Programmes | Stories (`#stories`, `.vid`) | Saranya's story | 1:38 |
 | Programmes | Stories (`#stories`, `.vid`) | Rohith's story | 1:05 |
+| Reputation Tribe | What members say (`#voices`, `.tw-vid`, centre of the top row) | Aryan Pokhriyal's video testimonial | – |
 
 When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.lbl`) and use a real thumbnail frame from the video.
 
