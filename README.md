@@ -43,7 +43,6 @@ Only the assets these pages use are included. Put them in `public/assets/` in Ne
   - Programmes: the "Where should I start?" picker (`#choose`) and the filter tabs on the programme cards
   - Personal Branding Cohort: FAQ accordions and the application form
   - Reputation Tribe: the city map form
-- `index.html` has no `<meta name="viewport">` tag. Next.js adds one by default, so nothing breaks, but check the home page on mobile after porting.
 
 ## Design rules (please keep these)
 
