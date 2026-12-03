@@ -83,7 +83,6 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 | Home | Voices marquee (`#voices`) | Real quotes for **Dhruvi, Koushik and Vijay**. Their cards still show a "Placeholder quote" tag. Remove the tag (`.tq-ph`) and add the `tq--real` class once the quote is in. |
 | Programmes | Stories (`#stories`) | Saranya's pull-quote still reads `[The one sentence from the video worth pulling out.]` |
 | Programmes | LinkedIn Marathon card (`#all`) | `[Dates]` |
-| Programmes | "Where should I start?" picker (script data) | LinkedIn Marathon price `[Price]` and two-day workshop price `₹[price]` |
 | Programmes | FAQ "What if I can't attend a Saturday?" | `[Recordings are available for [how long]…]` (needs the real policy) |
 | Personal Branding Cohort | Calendar (`#happens`) | 8 × `[Session topic]`, one for each Saturday session |
 
@@ -114,4 +113,3 @@ Both forms only check the fields and then show a thank-you message. **Nothing is
 - [ ] Use `next/image` for the photos (the faces are PNGs; convert them to WebP/AVIF)
 - [ ] Check every page at 375px, 768px and 1280px against these HTML files
 - [ ] Check keyboard use and focus states for the dropdown, drawer, accordions and video modal
-- [ ] Re-check facts against the latest decisions: applications open **7 Dec 2026**, the cohort starts **Sat 9 Jan 2027** (8 Saturdays + 2 reviews, 8–10 PM IST), fee **₹9,000 till 15 Dec, then ₹11,500**, **50 seats**
