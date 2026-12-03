@@ -1,0 +1,955 @@
+<meta charset="utf-8">
+<title>The Second Income Project</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: cream / ink / terracotta world from the reference pages. Two-line hero with Bhawin's cut-out, a dark proof band, then pain → founder → method. Single light theme by choice (brand colours). */
+:root{
+  --paper:#F6F8FC; --paper-2:#EAF1FB; --rule:#E1E8F3; --rule-2:#A0AEC0;
+  --ink:#111111; --muted:#4A5568; --accent:#0A66C2; --accent-dk:#084E96;
+  --night:#111111; --night-line:#2A2A2A; --night-fg:#F1F4F9; --night-muted:#A0AEC0;
+  --clay:#A9CBF0; --clay-lt:#D6E6F8; --lime:#FFE11B; --white:#FFFFFF;
+  --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1200px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+img{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:821px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+.band{padding-block:92px}
+.band--alt{background:var(--paper-2)}
+
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+
+.h2{font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:17em}
+.lede{font-size:18px;line-height:1.6;color:var(--muted);max-width:40em;margin-top:16px}
+
+.btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:700;padding:17px 28px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+.btn--accent{background:var(--accent);color:var(--white)}
+.btn--accent:hover{background:var(--accent-dk);color:var(--white)}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+
+.prose p{font-size:17.5px;line-height:1.7;color:var(--muted)}
+.prose p + p{margin-top:18px}
+.prose strong{color:var(--ink)}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:28px;padding-block:16px}
+.brand{flex-grow:1;text-decoration:none;min-width:0}
+.brand b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brand span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:1px}
+.navlinks{display:flex;align-items:center;gap:26px}
+.navlinks a{font-size:13.5px;font-weight:600;text-decoration:none}
+.navlinks a:hover{color:var(--accent)}
+.in{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--rule-2);font-size:13px;font-weight:700}
+.nav .btn{padding:13px 20px;font-size:13.5px;background:var(--ink);color:var(--paper)}
+@media (max-width:1120px){.navlinks{display:none}}
+.navlinks a,.brand b,.nav .btn{white-space:nowrap}
+
+/* HERO */
+.hero{padding-block:64px 0;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(18px,5.6vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:800;text-wrap:initial}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 .accent{color:var(--accent)}
+
+.hero-copy{padding-bottom:72px;min-width:0}
+
+@media (max-width:560px){.hero .lede{font-size:17px!important}}
+
+.hero .lede{font-size:19px;margin-top:0;max-width:32em}
+.hero .btn-row{margin-top:28px}
+
+@media (max-width:900px){
+  
+  .hero-copy{padding-bottom:0}
+  
+}
+
+/* FLAGSHIP */
+.flag{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:56px;align-items:start}
+.flag > *{min-width:0}
+.flag h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin-top:14px}
+.flag .when{font-size:14px;font-weight:700;color:var(--muted);margin-top:14px}
+.prose p{font-size:17px;line-height:1.7;color:var(--muted)}
+.prose p + p{margin-top:16px}
+.prose strong{color:var(--ink)}
+.flag .prose{margin-top:24px}
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:32px}
+.gets div{background:var(--white);padding:18px 20px}
+.gets b{display:block;font-size:15.5px;font-weight:800}
+.gets span{display:block;font-size:14px;line-height:1.55;color:var(--muted);margin-top:4px}
+.host-line{display:flex;align-items:center;gap:14px;margin-top:28px}
+.host-line img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.host-line b{display:block;font-size:15px}
+.host-line span{display:block;font-size:13px;color:var(--muted)}
+.fee{background:var(--white);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;position:sticky;top:96px}
+.fee .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fee .price{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.fee .incl{font-size:13.5px;color:var(--muted);margin-top:6px}
+.fee dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.fee dt{font-size:13.5px;color:var(--muted)}
+.fee dd{margin:0;font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.seats{margin-top:20px}
+.seats .bar{height:8px;background:var(--paper-2);position:relative}
+.seats .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+.seats small{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:8px}
+.fee .btn{display:block;margin-top:22px}
+.fee .note{font-size:13px;line-height:1.55;color:var(--muted);margin-top:14px}
+.fee .promise{font-size:13px;line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule-2)}
+.fee .promise b{color:var(--accent)}
+@media (max-width:960px){.flag{grid-template-columns:1fr;gap:40px}.fee{position:static}}
+@media (max-width:520px){.gets{grid-template-columns:1fr}}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
+.founder > *{min-width:0}
+.video{aspect-ratio:16/9;max-width:100%;background:var(--ink);position:relative;overflow:hidden;display:block;color:var(--night-fg);text-decoration:none}
+.video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.video:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.video .play::after{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.video .cap{position:absolute;left:24px;bottom:20px;right:24px}
+.video .dur{position:absolute;right:20px;top:18px;font-size:12px;font-weight:700;background:rgba(255,255,255,.1);padding:4px 8px;font-variant-numeric:tabular-nums}
+.video small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--night-muted)}
+.video b{display:block;font-size:19px;line-height:1.3;margin-top:6px}
+.founder .prose{margin-top:20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts span,.facts a{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--rule-2);padding:8px 12px}
+.facts a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:900px){.founder{grid-template-columns:1fr;gap:36px}}
+
+/* FOOTER */
+.footer{background:var(--night);color:var(--night-muted);padding-block:64px 96px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+.footer b{color:var(--night-fg);font-size:16px}
+.footer h4{margin:0 0 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.footer a{text-decoration:none;color:var(--night-fg)}
+.footer a:hover{color:var(--lime)}
+.footer .legal{line-height:1.7;margin-top:12px}
+.copy{border-top:1px solid var(--night-line);margin-top:48px;padding-top:20px;font-size:13px}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* MOBILE BAR */
+.mbar{display:none}
+@media (max-width:820px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);color:var(--paper);align-items:center;justify-content:space-between;gap:12px;
+    padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .mbar span{font-size:14px;font-weight:700}
+  .mbar a{background:var(--lime);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px}
+  .band{padding-block:72px}
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px;flex:none;display:block}
+.brand .bt{display:block;font-size:inherit;color:inherit;margin:0}
+.drawer .pbrand{display:flex;align-items:center;gap:10px}
+.drawer .pbrand img{width:32px;height:32px;flex:none;display:block}
+
+/* MOBILE MENU */
+.burger{display:none;width:44px;height:44px;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid var(--rule-2);background:var(--paper);cursor:pointer;padding:0}
+.burger i{display:block;width:18px;height:2px;background:var(--ink)}
+.burger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:1120px){.burger{display:inline-flex}.nav .wrap{gap:12px}}
+@media (max-width:440px){.nav .btn{display:none}}
+.drawer{position:fixed;inset:0;z-index:90;visibility:hidden;transition:visibility 0s .25s}
+.drawer.open{visibility:visible;transition:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(17,17,17,.5);opacity:0;transition:opacity .2s}
+.drawer.open .scrim{opacity:1}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(340px,86vw);background:var(--paper);border-left:1px solid var(--ink);transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;overflow-y:auto;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 24px}
+.drawer.open .panel{transform:none}
+.drawer .phead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.drawer .phead b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.drawer .phead span{display:block;font-size:12px;color:var(--muted)}
+.drawer .close{width:40px;height:40px;flex:none;border:1px solid var(--rule-2);background:var(--white);font-size:22px;line-height:1;cursor:pointer;color:var(--ink);font-family:inherit}
+.drawer .close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drawer nav{display:flex;flex-direction:column;margin-top:8px}
+.drawer nav a{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding-block:16px;border-bottom:1px solid var(--rule)}
+.drawer nav a::after{content:"\2192";font-size:16px;color:var(--rule-2)}
+.drawer nav a[aria-current]{color:var(--accent)}
+.drawer nav a[aria-current]::after{color:var(--accent)}
+.drawer .pfoot{margin-top:auto;padding-top:28px;display:grid;gap:12px}
+.drawer .pfoot .btn{display:block;text-align:center}
+.drawer .pfoot small{font-size:12.5px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.drawer .panel,.drawer .scrim{transition:none}}
+
+/* BRAND: LinkedIn Mini Marathon colours and type */
+:root{--display:'Poppins',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+body{color:var(--ink)}
+h1,h2,h3,.h2,.price,.brand b,.facts b{font-family:var(--display)}
+h1,h2,h3{letter-spacing:-.03em}
+.hero h1,.h2,.flag h2{letter-spacing:-.02em}
+.btn{font-family:var(--display);border-radius:999px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn--accent{background:var(--lime);color:var(--ink)}
+.btn--accent:hover{background:#F5D500;color:var(--ink)}
+
+.nav .btn{background:var(--lime);color:var(--ink);padding:10px 18px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.nav .btn:hover{background:#F5D500;color:var(--ink)}
+.mbar a{border-color:var(--lime);box-shadow:3px 3px 0 var(--accent)}
+.burger{border-radius:10px}
+.mbar a{border-radius:999px;border:2px solid var(--ink)}
+
+/* HERO NETWORK */
+.hero{overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero-copy{container-type:inline-size;padding-bottom:72px;min-width:0}
+.hero .hero-copy h1{font-size:min(6.15cqi,60px)}
+.hero-copy .lede{margin-top:26px!important}
+.orbit{position:relative;width:min(460px,100%);aspect-ratio:1/1;margin:0 auto 40px;container-type:inline-size}
+.orbit .glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(10,102,194,.16) 0%,rgba(10,102,194,.05) 45%,transparent 70%)}
+.orbit .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed rgba(10,102,194,.28);transform:translate(-50%,-50%)}
+.orbit .ring--1{width:26cqw;height:26cqw;border-style:solid;border-color:rgba(10,102,194,.18)}
+.orbit .ring--2{width:56cqw;height:56cqw}
+.orbit .ring--3{width:88cqw;height:88cqw}
+.orbit .spin{position:absolute;inset:0;animation:orbit-spin 70s linear infinite}
+.orbit .spin--in{--r:28cqw;--sz:13cqw;animation-duration:55s;animation-direction:reverse}
+.orbit .spin--out{--r:44cqw;--sz:11cqw}
+.orbit .f{position:absolute;left:50%;top:50%;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)))}
+.orbit .f img{display:block;width:100%;height:100%;border-radius:50%;border:2.5px solid var(--white);box-shadow:0 0 0 2px var(--lime),0 8px 18px -8px rgba(17,17,17,.45);background:var(--paper-2);animation:orbit-spin 70s linear infinite reverse,face-in .6s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+.orbit .spin--in .f img{animation:orbit-spin 55s linear infinite,face-in .6s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+.orbit .spoke{position:absolute;left:50%;top:50%;width:calc(var(--r) - var(--sz) / 2);height:1.5px;transform-origin:0 50%;transform:rotate(var(--a));background:linear-gradient(90deg,rgba(10,102,194,.5),rgba(10,102,194,.1))}
+.orbit .spoke i{position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--accent);animation:travel 3.2s ease-in-out var(--s) infinite}
+.orbit .me{position:absolute;left:50%;top:50%;width:18cqw;height:18cqw;transform:translate(-50%,-50%)}
+.orbit .me-dot{position:absolute;inset:0;border-radius:50%;background:var(--accent);border:3px solid var(--white);box-shadow:0 0 0 3px var(--lime);display:flex;align-items:center;justify-content:center}
+.orbit .me-dot svg{width:55%;height:55%}
+.orbit .me-tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--ink);color:var(--white);font-family:var(--display);font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px}
+.orbit .pulse{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:pulse 2.8s ease-out infinite}
+.orbit .pulse--2{animation-delay:1.4s}
+.orbit .chip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:999px;padding:6px 12px 6px 6px;font-size:12.5px;font-weight:700;white-space:nowrap;animation:chip 9s ease-in-out infinite both}
+.orbit .ci{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.orbit .ci svg{width:14px;height:14px}
+.orbit .ci--blue{background:var(--accent)}
+.orbit .ci--yellow{background:var(--lime)}
+.orbit .chip--1{top:2%;left:-4%}
+.orbit .chip--2{top:27%;right:-10%;animation-delay:3s}
+.orbit .chip--3{bottom:3%;left:2%;animation-delay:6s}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes face-in{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes travel{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.3);opacity:0}}
+@keyframes chip{0%,4%{opacity:0;transform:translateY(8px)}10%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-6px)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:8px}.hero-copy{padding-bottom:24px}.orbit{width:min(340px,86%);margin-bottom:56px}.orbit .chip{font-size:11px}.orbit .chip--2{right:-6%}}
+@media (prefers-reduced-motion:reduce){.orbit .spin,.orbit .f img,.orbit .spoke i,.orbit .pulse{animation:none!important}.orbit .chip{animation:none;opacity:1}.orbit .chip--3,.orbit .chip--2{display:none}}
+
+/* TWO-LINE HEADLINES (Home) */
+.founder-head{margin-bottom:40px}
+.founder-head .h2{max-width:none;font-size:clamp(26px,3.3vw,42px);line-height:1.15}
+
+@media (max-width:760px){.founder-head .h2 br{display:none}}
+
+/* ===== HOME V2 ===== */
+.center-head{text-align:center;max-width:860px;margin:0 auto}
+.center-head .h2{margin:0 auto;max-width:none}
+
+/* hero */
+.hero .hero-copy h1.sip-title{font-size:min(11cqi,72px)!important;line-height:1.02!important;letter-spacing:-.035em!important;white-space:normal;text-wrap:balance}
+.hero h1.sip-title .accent{color:var(--accent);display:inline}
+.hero-sub{font-family:var(--display);font-weight:700;font-size:min(5.2cqi,28px);line-height:1.25;letter-spacing:-.015em;margin-top:18px}
+.hero-sub mark{background:linear-gradient(transparent 62%,var(--lime) 62%);color:inherit;padding:0 2px}
+.hero-copy .lede{margin-top:16px!important}
+.orbit .me{width:22cqw;height:22cqw}
+.orbit .me-dot{background:#DCE9F8;overflow:hidden}
+.orbit .me-dot img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit .me-tag{bottom:-16px;font-size:11.5px;white-space:nowrap}
+.orbit .f--you .yw{position:relative;display:block;width:100%;height:100%;animation:orbit-spin 55s linear infinite}
+.orbit .f--you .you{display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;background:var(--lime);border:2.5px solid var(--white);box-shadow:0 0 0 2px var(--accent),0 8px 18px -8px rgba(17,17,17,.45);animation:face-in .6s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+.orbit .f--you .you svg{width:58%;height:58%}
+.orbit .f--you em{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);font-style:normal;font-family:var(--display);font-weight:700;font-size:11px;background:var(--accent);color:var(--white);padding:2px 8px;border-radius:999px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.orbit .f--you .yw{animation:none}}
+
+/* slider */
+.slider{margin-top:44px}
+.sl-viewport{overflow:hidden;padding-block:10px 18px}
+.sl-track{display:flex;gap:24px;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.slide{flex:0 0 min(860px,74vw);background:var(--white);border:1px solid var(--rule);border-radius:22px;overflow:hidden;opacity:.45;transform:scale(.94);transition:opacity .5s,transform .5s,box-shadow .5s}
+.slide.is-active{opacity:1;transform:none;box-shadow:0 30px 60px -32px rgba(10,40,90,.45)}
+.sl-media{aspect-ratio:2/1;background:var(--paper-2);overflow:hidden}
+.sl-media img{display:block;width:100%;height:100%;object-fit:cover}
+
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-top:1px solid var(--rule)}
+.sl-bar b{display:block;font-family:var(--display);font-size:17px}
+.sl-bar span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.sl-bar .btn{padding:11px 18px;font-size:14px;flex:none}
+.sl-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.sl-arrow{width:44px;height:44px;border-radius:50%;border:0;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--rule-2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sl-arrow:hover{background:var(--ink);color:var(--white)}
+.sl-arrow svg{width:20px;height:20px}
+.sl-dots{display:flex;gap:8px}
+.sl-dots button{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:var(--rule-2);cursor:pointer;transition:width .3s,background .3s}
+.sl-dots button[aria-selected="true"]{width:28px;background:var(--accent)}
+.sl-arrow:focus-visible,.sl-dots button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:760px){
+  .slide{flex-basis:88vw;border-radius:16px}
+  
+  .sl-bar{flex-direction:column;align-items:flex-start}
+  .sl-bar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.sl-track,.slide{transition:none}}
+
+/* today vs with */
+
+.vs-down{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:auto;border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--rule-2);color:var(--accent)}
+.vs-down svg{width:22px;height:22px}
+.vs-down{margin-top:36px}
+
+/* final */
+.end-cta{text-align:center}
+.end-cta h2{font-size:clamp(28px,4vw,52px);line-height:1.1;letter-spacing:-.02em}
+.end-cta p{font-size:18px;line-height:1.6;color:var(--muted);max-width:36em;margin:16px auto 0}
+.end-cta .btn-row{justify-content:center;margin-top:28px}
+@media (max-width:620px){.center-head .h2 br,.end-cta h2 br{display:none}}
+
+/* ===== HOME V2.1 ===== */
+.hero{padding-block:36px 0!important}
+.hero-copy{padding-bottom:28px!important}
+.orbit{width:min(380px,100%)!important;margin-bottom:18px!important}
+#programmes-slider{padding-block:28px 64px}
+.sl-title{font-size:clamp(18px,1.9vw,24px);line-height:1.35;letter-spacing:-.01em;font-weight:600;color:var(--muted);text-align:center;max-width:none}
+.sl-title span{color:var(--ink);font-weight:800}
+.slider{margin-top:20px}
+/* results: premium light cards */
+
+.rv-dur{position:absolute;right:14px;top:14px;z-index:1;font-size:12px;font-weight:700;color:var(--white);background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:5px 9px;border-radius:999px}
+.rv-play{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.rv-play::after{content:"";border-left:18px solid var(--white);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+
+/* ===== HOME V2.2 ===== */
+.hero{padding-block:56px 0!important}
+.hero-copy{padding-bottom:56px!important}
+.orbit{width:min(420px,100%)!important;margin-bottom:44px!important}
+#programmes-slider{padding-top:88px!important}
+.slider{margin-top:40px!important}
+.orbit .me-tag{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 12px 6px;border-radius:14px;bottom:-30px;line-height:1.2;white-space:nowrap}
+.orbit .me-tag b{font-size:12px}
+.orbit .me-tag small{font-family:var(--font);font-weight:600;font-size:10px;color:var(--lime)}
+/* results 3 x 2: text and video tiles */
+.rgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.rt{margin:0;border-radius:24px;min-height:300px;position:relative;overflow:hidden;min-width:0}
+.rt--text{background:var(--white);border:1px solid var(--rule);padding:28px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 2px rgba(17,17,17,.04),0 24px 48px -34px rgba(10,40,90,.35)}
+.rt-metric{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:13px;background:var(--lime);color:var(--ink);padding:6px 12px;border-radius:999px}
+.rt--text blockquote{margin:0;flex-grow:1;font-family:var(--display);font-weight:600;font-size:clamp(19px,1.7vw,23px);line-height:1.35;letter-spacing:-.01em}
+.rt--text figcaption{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--rule)}
+.rt figcaption img,.rt-vwho img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+.rt figcaption b,.rt-vwho b{display:block;font-size:14.5px}
+.rt figcaption span span,.rt figcaption > span{font-size:12.5px;color:var(--muted)}
+.rt--video{display:block;text-decoration:none;color:var(--white);background:radial-gradient(120% 90% at 20% 0%,#2A2A2A 0%,#111111 55%,#0A0A0A 100%);box-shadow:0 24px 48px -30px rgba(17,17,17,.6)}
+.rt--video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6));pointer-events:none}
+.rt--video .rv-dur{position:absolute;right:16px;top:16px;z-index:1;font-size:12px;font-weight:700;color:var(--white);background:rgba(255,255,255,.14);padding:5px 9px;border-radius:999px}
+.rt--video .rv-play{position:absolute;left:50%;top:44%;z-index:1;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.rt--video .rv-play::after{content:"";border-left:19px solid var(--white);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.rt--video:hover .rv-play{transform:translate(-50%,-50%) scale(1.08)}
+.rt-vwho{position:absolute;left:18px;bottom:18px;right:18px;z-index:1;display:flex;align-items:center;gap:12px}
+.rt-vwho span{font-size:12.5px;color:rgba(255,255,255,.7)}
+.rt-vwho b{color:var(--white)}
+.rt-ph{position:absolute;left:18px;top:18px;z-index:1;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+@media (max-width:900px){.rgrid3{grid-template-columns:1fr;max-width:520px;margin-inline:auto}.rt{min-height:240px}}
+
+/* orbit: more room around Bhawin's label */
+.orbit{width:min(480px,100%)!important}
+.orbit .spin--in{--r:33.5cqw;--sz:11.5cqw}
+.orbit .spin--out{--r:44.5cqw;--sz:10.5cqw}
+.orbit .ring--2{width:67cqw;height:67cqw}
+.orbit .ring--3{width:89cqw;height:89cqw}
+.orbit .me{width:20cqw;height:20cqw}
+@media (max-width:900px){.orbit{width:min(340px,90%)!important}}
+.orbit .me-tag{bottom:-28px!important;padding:5px 10px 6px!important}
+
+/* hero + slider: small gap, slider visible above the fold */
+.hero{padding-block:32px 0!important}
+.hero-copy{padding-bottom:16px!important}
+.orbit{width:min(440px,100%)!important;margin-bottom:8px!important}
+#programmes-slider{padding-top:22px!important}
+.sl-title{font-size:clamp(15px,1.5vw,18px)!important}
+.slider{margin-top:14px!important}
+/* Bhawin's label sits fully below his photo so his face stays clear */
+.orbit .me-tag{top:calc(100% + 6px)!important;bottom:auto!important;z-index:3}
+@media (max-width:900px){
+  .orbit .me-tag{top:calc(100% + 4px)!important;padding:3px 9px 4px!important}
+  .orbit .me-tag b{font-size:10.5px}
+  .orbit .me-tag small{font-size:9px}
+  .orbit .me-tag .lk{display:none}
+}
+
+/* ===== VOICES: moving testimonial rows (temporary placeholders) ===== */
+
+.marquee{margin-top:44px;display:grid;gap:18px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-row{overflow:hidden}
+.mq-track{display:flex;gap:18px;width:max-content;animation:mq-move 60s linear infinite}
+.mq-row--rev .mq-track{animation-direction:reverse;animation-duration:70s}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq-move{to{transform:translateX(calc(-50% - 9px))}}
+.tq{margin:0;flex:0 0 340px;background:var(--white);border:1.5px dashed var(--rule-2);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.tq--real{border-style:solid}.tq--real blockquote{color:var(--ink)}
+.tq-ph{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rule-2)}
+.tq blockquote{margin:0;flex-grow:1;font-family:var(--font);font-weight:400;font-size:16.5px;line-height:1.45;color:var(--muted)}
+.tq figcaption{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--rule)}
+.tq img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.tq figcaption span{font-size:12.5px;color:var(--muted)}
+.tq figcaption b{display:block;font-size:14.5px;color:var(--ink)}
+@media (max-width:620px){.tq{flex-basis:280px}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.mq-track [aria-hidden="true"]{display:none}}
+
+/* ===== TODAY VS WITH: from -> to rows ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ft{margin-top:44px;background:var(--white);border-radius:26px;padding:10px 28px;box-shadow:0 30px 60px -36px rgba(10,40,90,.45)}
+.ft-ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft-head,.ft-row{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:18px;align-items:center}
+.ft-head{padding:18px 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ft-head span:first-child{color:var(--muted)}
+.ft-head span:last-child{color:var(--accent);grid-column:3}
+.ft-row{padding:20px 0;border-top:1px solid var(--rule)}
+.ft-old{display:flex;align-items:center;gap:14px;color:var(--muted);font:600 clamp(16px,1.6vw,18.5px)/1.4 var(--font)}
+.ft-x{width:32px;height:32px;flex:none;border-radius:50%;background:#FDECEC;color:#D64545;display:flex;align-items:center;justify-content:center}
+.ft-x .ft-ico{width:16px;height:16px;stroke-width:2.6}
+.ft-arrow{width:44px;height:44px;margin:auto;border-radius:50%;background:var(--paper-2);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ft-new{display:flex;align-items:center;gap:14px;font:700 clamp(18px,1.9vw,23px)/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.ft-new > .ft-ico{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--accent);color:var(--white)}
+.ft-new mark{background:linear-gradient(transparent 60%,var(--lime) 60%) no-repeat 0 0/100% 100%;color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.anim .ft-new mark{background-size:0 100%}
+.anim .seen .ft-new mark{background-size:100% 100%;transition:background-size .6s .2s}
+.anim .seen .ft-row:nth-child(3) mark{transition-delay:.45s}
+.anim .seen .ft-row:nth-child(4) mark{transition-delay:.7s}
+.anim .seen .ft-row:nth-child(5) mark{transition-delay:.95s}
+.anim .seen .ft-row:nth-child(6) mark{transition-delay:1.2s}
+@media (max-width:760px){
+  .ft{padding:6px 18px}
+  .ft-head{display:none}
+  .ft-row{grid-template-columns:1fr;gap:12px;padding:18px 0}
+  .ft-arrow{display:none}
+  .ft-old{font-size:14.5px;gap:12px}
+  .ft-x{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){.anim .ft-new mark{background-size:100% 100%;transition:none}}
+
+/* today vs with: with-lines in medium weight, same size as today-lines */
+.ft-new{font:500 clamp(16px,1.6vw,18.5px)/1.4 var(--font)!important;letter-spacing:0!important}
+@media (max-width:760px){.ft-new{font-size:14.5px!important}}
+
+/* flagship: applications line */
+.l1-opens{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--muted)}
+.l1-opens strong{color:var(--ink)}
+.l1-opens svg{flex:none}
+
+/* voices: country flag at the right of the name row */
+.tq figcaption .tq-flag{margin-left:auto;align-self:center;flex:none;width:26px;height:18px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,17,17,.12);display:block}
+.tq-flag svg{display:block;width:100%;height:100%}
+
+/* short Mini Marathon strip under "Why listen to me" */
+.mm-strip{padding-top:0!important;padding-bottom:clamp(48px,6vw,80px)!important}
+.mm-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--paper-2);border-radius:20px;padding:24px 32px}
+.mm-card h2{margin:0;font-family:var(--display);font-size:clamp(20px,2.2vw,26px);line-height:1.25;letter-spacing:-.01em}
+.mm-card p{margin:6px 0 0;font-size:15.5px;color:var(--muted)}
+.mm-card .btn{flex:none}
+@media (max-width:760px){.mm-card{flex-direction:column;align-items:flex-start;padding:22px}.mm-card .btn{width:100%}}
+/* BUTTONS: match app.tsiproject.com (flat pills, no border, no drop shadow) */
+.btn{border:0;box-shadow:none;border-radius:999px;font-family:var(--display);font-weight:600;transform:none;text-align:center;justify-content:center;align-items:center}
+.btn-row .btn{text-align:center}
+.btn:hover,.btn:active{transform:none;box-shadow:none}
+.btn--accent{background:var(--lime);color:var(--ink);box-shadow:none}
+.btn--accent:hover{background:#F5D500;color:var(--ink)}
+
+.nav .btn{border:0;box-shadow:none;padding:10px 18px;font-size:14px}
+.nav .btn:hover{box-shadow:none}
+.mbar a{border:0;box-shadow:none}
+.mbar a{border:0;font-family:var(--display);font-weight:600}
+.host-line--top{margin-top:18px}
+/* ===== NAV: Programmes dropdown ===== */
+.nd{position:relative}
+.nd-btn{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.nd-btn svg{width:11px;height:11px;transition:transform .2s ease}
+.nd:hover .nd-btn,.nd.open .nd-btn{color:var(--accent)}
+
+.nd:hover .nd-btn svg,.nd.open .nd-btn svg{transform:rotate(180deg)}
+.nd-menu{position:absolute;left:-14px;top:100%;z-index:60;padding-top:14px;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.nd:hover .nd-menu,.nd.open .nd-menu{opacity:1;visibility:visible;transform:none}
+.nd-list{min-width:230px;padding:6px;background:var(--white);border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px -20px rgba(10,30,60,.35)}
+.navlinks .nd-list a{display:block;padding:10px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:none}
+.navlinks .nd-list a:hover{background:var(--paper-2);color:var(--accent)}
+.navlinks .nd-list a[aria-current]{color:var(--accent);box-shadow:none}
+/* mobile drawer: Programmes group */
+.drawer .dd{border-bottom:1px solid var(--rule)}
+.drawer .dd summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-size:20px;font-weight:800;letter-spacing:-.02em;padding-block:16px}
+.drawer .dd summary::-webkit-details-marker{display:none}
+.drawer .dd summary svg{width:16px;height:16px;color:var(--rule-2);transition:transform .2s ease}
+.drawer .dd[open] summary svg{transform:rotate(180deg)}
+
+.drawer nav .dd a{font-size:16px;font-weight:700;letter-spacing:0;padding:12px 0 12px 16px;border-bottom:0}
+.drawer nav .dd a:last-child{padding-bottom:18px}
+</style>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="The Second Income Project, home"><img src="assets/tsi-mark.svg" alt="" width="38" height="38"><span class="bt"><b>The Second Income Project</b><span>by Bhawin Patel</span></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <div class="nd"><button class="nd-btn" type="button" aria-expanded="false" aria-haspopup="true">Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nd-menu"><div class="nd-list"><a href="personal-branding-cohort.html">Personal Branding Cohort</a><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="programmes.html">All programmes</a></div></div></div>
+      <a href="reputation-tribe.html">Reputation Tribe</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn" href="personal-branding-cohort.html#apply">Grab your cohort seat</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="phead"><div class="pbrand"><img src="assets/tsi-mark.svg" alt="" width="32" height="32"><div><b>The Second Income Project</b><span>by Bhawin Patel</span></div></div><button class="close" id="drawer-close" type="button" aria-label="Close menu">×</button></div>
+    <nav aria-label="Mobile">
+      <a href="#top" aria-current="page">Home</a>
+      <details class="dd"><summary>Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="personal-branding-cohort.html">Personal Branding Cohort</a><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="programmes.html">All programmes</a></details>
+      <a href="reputation-tribe.html">Reputation Tribe</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="pfoot"><a class="btn btn--accent" href="reputation-tribe.html">Join the Reputation Tribe, free</a><small>Free to join, and it stays free.</small></div>
+  </div>
+</div>
+
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="sip-title">The Second <span class="accent">Income Project</span></h1>
+      <p class="hero-sub">Build a reputation that brings an opportunity to have <mark>a second income.</mark></p>
+      <p class="lede">Do not depend on one income, one role, one skill or one company.</p>
+      <div class="btn-row">
+        <a class="btn btn--accent" href="#programmes-slider">Find your programme</a>
+      </div>
+    </div>
+      <div class="orbit" aria-hidden="true">
+        <span class="glow"></span>
+        <span class="ring ring--1"></span><span class="ring ring--2"></span><span class="ring ring--3"></span>
+        <div class="spin spin--in">
+          <span class="spoke" style="--a:0.0deg;--s:0.0s"><i></i></span>
+          <span class="spoke" style="--a:51.4deg;--s:0.6s"><i></i></span>
+          <span class="spoke" style="--a:102.9deg;--s:1.2s"><i></i></span>
+          <span class="spoke" style="--a:154.3deg;--s:1.8s"><i></i></span>
+          <span class="spoke" style="--a:205.7deg;--s:2.4s"><i></i></span>
+          <span class="spoke" style="--a:257.1deg;--s:3.0s"><i></i></span>
+          <span class="spoke" style="--a:308.6deg;--s:3.6s"><i></i></span>
+          <span class="f" style="--a:0.0deg;--d:0.15s"><img src="assets/faces/mainak.png" alt=""></span>
+          <span class="f" style="--a:51.4deg;--d:0.24s"><img src="assets/faces/revathi.png" alt=""></span>
+          <span class="f f--you" style="--a:102.9deg;--d:0.33s"><span class="yw"><span class="you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="#111111"/><path d="M4.5 20.5c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5z" fill="#111111"/></svg></span><em>You</em></span></span>
+          <span class="f" style="--a:154.3deg;--d:0.42s"><img src="assets/faces/rohith.png" alt=""></span>
+          <span class="f" style="--a:205.7deg;--d:0.51s"><img src="assets/faces/dhruvi.png" alt=""></span>
+          <span class="f" style="--a:257.1deg;--d:0.60s"><img src="assets/faces/harsh.png" alt=""></span>
+          <span class="f" style="--a:308.6deg;--d:0.69s"><img src="assets/faces/priyanka.png" alt=""></span>
+        </div>
+        <div class="spin spin--out">
+          <span class="f" style="--a:20.0deg;--d:0.15s"><img src="assets/faces/mohammed.png" alt=""></span>
+          <span class="f" style="--a:60.0deg;--d:0.24s"><img src="assets/faces/saranya.png" alt=""></span>
+          <span class="f" style="--a:100.0deg;--d:0.33s"><img src="assets/faces/shailesh.png" alt=""></span>
+          <span class="f" style="--a:140.0deg;--d:0.42s"><img src="assets/faces/sattyam.png" alt=""></span>
+          <span class="f" style="--a:180.0deg;--d:0.51s"><img src="assets/faces/vijay.png" alt=""></span>
+          <span class="f" style="--a:220.0deg;--d:0.60s"><img src="assets/faces/ganapati.png" alt=""></span>
+          <span class="f" style="--a:260.0deg;--d:0.69s"><img src="assets/faces/koushik.png" alt=""></span>
+          <span class="f" style="--a:300.0deg;--d:0.78s"><img src="assets/faces/gaurav.png" alt=""></span>
+          <span class="f" style="--a:340.0deg;--d:0.87s"><img src="assets/faces/hrushikesh.png" alt=""></span>
+        </div>
+        <div class="me me--bhawin">
+          <span class="pulse"></span><span class="pulse pulse--2"></span>
+          <span class="me-dot"><img src="assets/host-bhawin.png" alt=""></span>
+          <span class="me-tag"><b>Bhawin Patel</b><small>85K+ <span class="lk">LinkedIn </span>followers <span class="lk">(personal + company)</span></small><small>3,000+ trained</small></span>
+        </div>
+        <div class="chip chip--1"><i class="ci ci--blue"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></i>New connection request</div>
+        <div class="chip chip--2"><i class="ci ci--yellow"><svg viewBox="0 0 16 16"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="#111111" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="#111111"/></svg></i>A recruiter viewed your profile</div>
+        <div class="chip chip--3"><i class="ci ci--blue"><svg viewBox="0 0 16 16"><path d="M2.5 3h11v7.5H7l-3 2.5v-2.5H2.5z" fill="#FFFFFF"/></svg></i>Your post is reaching new people</div>
+      </div>
+  </div>
+</section>
+
+<!-- SLIDER -->
+<section class="band" id="programmes-slider" aria-labelledby="sl-h">
+  <div class="wrap">
+    <div class="center-head">
+      <h2 class="sl-title" id="sl-h"><span>Three ways to start building your reputation.</span></h2>
+    </div>
+  </div>
+  <div class="slider" aria-roledescription="carousel" aria-label="Our programmes">
+    <div class="sl-viewport">
+      <div class="sl-track">
+        <article class="slide" aria-roledescription="slide" aria-label="1 of 3: LinkedIn Mini Marathon">
+          <div class="sl-media"><img src="assets/slides/mini-marathon.jpg" alt="LinkedIn Mini Marathon: 6 live sessions, 5 to 26 December, 8 PM IST on Zoom, hosted by Bhawin Patel"></div>
+          <div class="sl-bar"><div><b>LinkedIn Mini Marathon</b><span>December · 4 sessions free</span></div><a class="btn btn--accent" href="https://app.tsiproject.com/e/mini-marathon-for-linkedin">See the sessions</a></div>
+        </article>
+        <article class="slide" aria-roledescription="slide" aria-label="2 of 3: Personal Branding Cohort">
+          <div class="sl-media"><img src="assets/slides/cohort.jpg" alt="Personal Branding Cohort: eight weeks to build a personal brand that works while you work. Starts Saturday 9 January, 50 seats, ₹9,000"></div>
+          <div class="sl-bar"><div><b>Personal Branding Cohort</b><span>Starts 9 January · 50 seats</span></div><a class="btn btn--accent" href="personal-branding-cohort.html#apply">Grab your seat</a></div>
+        </article>
+        <article class="slide" aria-roledescription="slide" aria-label="3 of 3: The Second Income Project">
+          <div class="sl-media"><img src="assets/slides/sip.jpg" alt="The Second Income Project. Build your reputation. Let opportunities find you. Reputation Tribe, free and always on. LinkedIn Mini Marathon, 5 to 23 December. Personal Branding Cohort, starts 9 January. Micro-Entrepreneurship Cohort, from April 2027."></div>
+          <div class="sl-bar"><div><b>The Second Income Project</b><span>Every programme, under one roof</span></div><a class="btn btn--accent" href="programmes.html">See all programmes</a></div>
+        </article>
+      </div>
+    </div>
+    <div class="sl-controls">
+      <button class="sl-arrow" type="button" data-dir="-1" aria-label="Previous programme"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="sl-dots" role="tablist" aria-label="Choose a programme"><button type="button" aria-label="Show slide 1"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button></div>
+      <button class="sl-arrow" type="button" data-dir="1" aria-label="Next programme"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY VS WITH -->
+<section class="band band--alt" aria-labelledby="vs-h">
+  <div class="wrap">
+    <div class="center-head">
+      <div class="eyebrow">Today vs with us</div>
+      <h2 class="h2" id="vs-h">Same skills. <br>Very different reach.</h2>
+    </div>
+    <div class="ft reveal">
+      <div class="ft-head" aria-hidden="true"><span>Today</span><span>With The Second Income Project</span></div>
+      <div class="ft-row">
+        <span class="ft-old"><span class="ft-x"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span><span class="sr">Today: </span>Only your colleagues know how good you are</span></span>
+        <span class="ft-arrow" aria-hidden="true"><svg class="ft-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="ft-new"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><span class="sr">With The Second Income Project: </span>People in your field <mark>notice your work</mark></span></span>
+      </div>
+      <div class="ft-row">
+        <span class="ft-old"><span class="ft-x"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span><span class="sr">Today: </span>Your network ends at the office door</span></span>
+        <span class="ft-arrow" aria-hidden="true"><svg class="ft-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="ft-new"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c.6-3.3 2.8-5.5 5.5-5.5s4.9 2.2 5.5 5.5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.4 0 4.2 1.9 4.6 5"/></svg><span><span class="sr">With The Second Income Project: </span><mark>Referrals</mark> from people who’ve seen what you do</span></span>
+      </div>
+      <div class="ft-row">
+        <span class="ft-old"><span class="ft-x"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span><span class="sr">Today: </span>New opportunities only come if you go looking</span></span>
+        <span class="ft-arrow" aria-hidden="true"><svg class="ft-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="ft-new"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4M10 3v8a2 2 0 0 0 4 0V3"/></svg><span><span class="sr">With The Second Income Project: </span>Opportunities <mark>come to you</mark></span></span>
+      </div>
+      <div class="ft-row">
+        <span class="ft-old"><span class="ft-x"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span><span class="sr">Today: </span>One salary, and no plan B</span></span>
+        <span class="ft-arrow" aria-hidden="true"><svg class="ft-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="ft-new"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span><span class="sr">With The Second Income Project: </span><mark>Inbound leads</mark> for freelance and consulting work</span></span>
+      </div>
+      <div class="ft-row">
+        <span class="ft-old"><span class="ft-x"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span><span class="sr">Today: </span>Figuring it all out on your own</span></span>
+        <span class="ft-arrow" aria-hidden="true"><svg class="ft-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="ft-new"><svg class="ft-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M10 9.5 6.5 15M14 9.5l3.5 5.5M7.5 17h9"/></svg><span><span class="sr">With The Second Income Project: </span>A pod and a community <mark>in your corner</mark></span></span>
+      </div>
+    </div>
+    <div class="vs-down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="band" id="results" aria-labelledby="res2-h">
+  <div class="wrap">
+    <div class="center-head">
+      <div class="eyebrow">The result</div>
+      <h2 class="h2" id="res2-h">How reputation brings opportunity.</h2>
+      <p class="lede" style="margin:16px auto 0">They were members first. Here’s what changed, in their own words.</p>
+    </div>
+    <div class="rgrid3">
+      <figure class="rt rt--text">
+        <span class="rt-metric">Talks with founders</span>
+        <blockquote>“Once I knew who I was posting for, I got the opportunity to have real conversations with founders and senior professionals.”</blockquote>
+        <figcaption><img src="assets/faces/sattyam.png" alt=""><span><b>Sattyam</b>Freelancer</span></figcaption>
+      </figure>
+      <a class="rt rt--video" href="#" aria-label="Play Mohammed’s story (video coming soon)">
+        <span class="rv-dur">1:24</span>
+        <span class="rv-play"></span>
+        <span class="rt-vwho"><img src="assets/faces/mohammed.png" alt=""><span><b>Mohammed Basharul Khan</b>Solution Analyst</span></span>
+        <span class="rt-ph">Video placeholder</span>
+      </a>
+      <figure class="rt rt--text">
+        <span class="rt-metric">10 profile audits</span>
+        <blockquote>“I completed 10 LinkedIn profile audits, and my connections now say they see me everywhere. It gave me the confidence to become a LinkedIn consultant.”</blockquote>
+        <figcaption><img src="assets/faces/revathi.png" alt=""><span><b>Revathi</b>Data Analyst</span></figcaption>
+      </figure>
+      <a class="rt rt--video" href="#" aria-label="Play Rohith’s story (video coming soon)">
+        <span class="rv-dur">1:05</span>
+        <span class="rv-play"></span>
+        <span class="rt-vwho"><img src="assets/faces/rohith.png" alt=""><span><b>Rohith</b>BI Analyst</span></span>
+        <span class="rt-ph">Video placeholder</span>
+      </a>
+      <figure class="rt rt--text">
+        <span class="rt-metric">Now on the core team</span>
+        <blockquote>“I quit my tech job without a plan. Building my reputation in public got me onto the Reputation Tribe’s core team.”</blockquote>
+        <figcaption><img src="assets/host-mainak.png" alt=""><span><b>Mainak Banerjee</b>Community Architect, Reputation Tribe</span></figcaption>
+      </figure>
+      <a class="rt rt--video" href="#" aria-label="Play Saranya’s story (video coming soon)">
+        <span class="rv-dur">1:38</span>
+        <span class="rv-play"></span>
+        <span class="rt-vwho"><img src="assets/faces/saranya.png" alt=""><span><b>Saranya</b>IT Business Analyst</span></span>
+        <span class="rt-ph">Video placeholder</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP -->
+<section class="band band--alt" id="level-1" aria-labelledby="l1-h">
+  <div class="wrap flag">
+    <div>
+      <div class="eyebrow">Introducing our main programme</div>
+      <h2 id="l1-h">Personal Branding Cohort</h2>
+      <p class="when">Begins Saturday 9 January · 8 Saturdays + 2 monthly reviews · 8:00–10:00 PM IST · Online</p>
+      <p class="l1-opens"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="#0A66C2" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#0A66C2" stroke-width="2" stroke-linecap="round"/></svg><span>Applications open on <strong>7 December</strong>.</span></p>
+      <div class="host-line host-line--top"><img src="assets/host-bhawin.png" alt=""><div><b>Hosted by Bhawin Patel</b><span>Founder, AtliQ Technologies</span></div></div>
+      <div class="prose">
+        <p><strong>This isn’t a course about LinkedIn. It’s eight weeks of doing the work with somebody watching.</strong></p>
+        <p>Most people who want a personal brand already know what to do. Post consistently. Have a point of view. Show the work. They still haven’t done it, because nothing happens when they stop and nobody notices when they go quiet.</p>
+        <p>So this cohort is built around attention, not information. If you want to be told personal branding is easy, there are cheaper places to hear that.</p>
+      </div>
+      <div class="gets">
+        <div><b>A pod of people like you</b><span>Split by stage: senior professional, fresher or freelancer.</span></div>
+        <div><b>An accountability manager</b><span>Knows your name, and notices in week three when you stop.</span></div>
+        <div><b>A 1-on-1 every month</b><span>Thirty minutes on your personal brand as a whole: where you are, and what’s stopping you.</span></div>
+        <div><b>A group call with Bhawin</b><span>Once a month, on personal branding as a whole, with your pod.</span></div>
+        <div><b>A monthly review</b><span>Looks at what you published, not what you planned.</span></div>
+        <div><b>A path to the Micro-Entrepreneurship Cohort</b><span>Your full fee carries over as a scholarship in April.</span></div>
+      </div>
+    </div>
+    <aside class="fee" aria-label="Personal Branding Cohort fee and details">
+      <div class="label">Fee</div>
+      <div class="price">₹9,000</div>
+      <div class="incl"><strong>Early bird till 15 Dec.</strong> Then ₹11,500. All inclusive.</div>
+      <dl>
+        <dt>Starts</dt><dd>Sat 9 Jan 2027</dd>
+        <dt>Runs for</dt><dd>8 weeks</dd>
+        <dt>Live sessions</dt><dd>8 Saturdays + 2 reviews</dd>
+        <dt>Entry</dt><dd>Short interview</dd>
+      </dl>
+      <div class="seats">
+        <div class="bar"><i></i></div>
+        <small><span>50 seats in this cohort</span><span>[N] taken</span></small>
+      </div>
+      <a class="btn btn--accent" href="personal-branding-cohort.html">Read the full programme</a>
+      <p class="note">Every applicant is interviewed, and not everyone is admitted. Fifty people with handholding only works if all fifty turn up.</p>
+      <p class="promise"><b>What we don’t promise:</b> a guaranteed job, client or income. You get a guide to follow and people who hold you to it.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="band" aria-labelledby="founder-h">
+  <div class="wrap">
+    <div class="founder-head">
+      <div class="eyebrow">Why listen to me</div>
+      <h2 class="h2" id="founder-h">I didn’t learn LinkedIn to teach it. <br>I learned it because my company runs on it.</h2>
+    </div>
+  </div>
+  <div class="wrap founder">
+    <a class="video" href="#" aria-label="Play the 90 second video from Bhawin">
+      <span class="dur">1:30</span>
+      <span class="play" aria-hidden="true"></span>
+      <span class="cap"><small>Video · 90 seconds · no slides</small><b>What I’m actually building for you</b></span>
+    </a>
+    <div>
+      <div class="prose" style="margin-top:0">
+        <p>I run AtliQ Technologies in India. More than 90% of our sales come through LinkedIn, and every person we have hired came through it too.</p>
+        <p>So I won’t teach you what worked for somebody else. The Tribe is the place I wish existed when I started: people learning, sharing and growing together, instead of posting into silence.</p>
+        <p><strong>Bhawin Patel</strong>, founder of The Second Income Project</p>
+      </div>
+      <div class="facts">
+        <span>Built 2 companies</span>
+        <span>Creator of the WIN Framework</span>
+        <a href="#">AtliQ Technologies</a>
+        <a href="https://codebasics.io" target="_blank" rel="noopener">Co-built Codebasics</a>
+        <a href="https://www.linkedin.com/in/bhawin2008/" target="_blank" rel="noopener">My LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START: short Mini Marathon strip -->
+<section class="band mm-strip" aria-labelledby="mm-strip-h">
+  <div class="wrap">
+    <div class="mm-card">
+      <div>
+        <h2 id="mm-strip-h">Start building your reputation this month.</h2>
+        <p>The Mini Marathon starts on 5 December.</p>
+      </div>
+      <a class="btn btn--accent" href="https://app.tsiproject.com/e/mini-marathon-for-linkedin">Join the Mini Marathon</a>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES (temporary placeholders) -->
+<section class="band band--alt" id="voices" aria-labelledby="voices-h">
+  <div class="wrap">
+    <div class="center-head">
+      <div class="eyebrow">From the Reputation Tribe</div>
+      <h2 class="h2" id="voices-h">What changed once people <br>started knowing their work.</h2>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Member quotes">
+    <div class="mq-row"><div class="mq-track">
+        <figure class="tq">
+          <span class="tq-ph">Placeholder quote</span>
+          <blockquote>Dhruvi’s quote goes here: the first opportunity that came without applying.</blockquote>
+          <figcaption><img src="assets/faces/dhruvi.png" alt=""><span><b>Dhruvi</b>Leadership &amp; Behavioural Skills Trainer</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“The Marathon changed how I look at LinkedIn. I post consistently now, and I can see how it connects to my own growth.”</blockquote>
+          <figcaption><img src="assets/faces/ganapati.png" alt=""><span><b>Ganapati</b>Aspiring Business Analyst</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“I used to post long technical essays. Now my posts are short and structured, and I’ve stopped using text-heavy AI images.”</blockquote>
+          <figcaption><img src="assets/faces/gaurav.png" alt=""><span><b>Gaurav</b>Freelancer</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“I used to think LinkedIn was just for certificates and job updates. In six months with the Tribe, I’ve found opportunities, mentors and real relationships, and the confidence to share what I know.”</blockquote>
+          <figcaption><img src="assets/faces/harsh.png" alt=""><span><b>Harsh</b>Software Engineer</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“I swapped purely technical posts for personal stories and started posting with a strategy. It changed how I think about LinkedIn.”</blockquote>
+          <figcaption><img src="assets/faces/hrushikesh.png" alt=""><span><b>Hrushikesh</b>Aspiring Data Analyst</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“The Marathon made me consistent. Now my connections tell me they see me everywhere on LinkedIn, and it gave me the confidence to become a LinkedIn consultant.”</blockquote>
+          <figcaption><img src="assets/faces/revathi.png" alt=""><span><b>Revathi</b>Data Analyst</span><i class="tq-flag" role="img" aria-label="United States" title="United States"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#B22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3C3B6E"/></svg></i></figcaption>
+        </figure>
+    </div></div>
+    <div class="mq-row mq-row--rev"><div class="mq-track">
+        <figure class="tq">
+          <span class="tq-ph">Placeholder quote</span>
+          <blockquote>Koushik’s quote goes here: what it feels like to be known for one thing.</blockquote>
+          <figcaption><img src="assets/faces/koushik.png" alt=""><span><b>Koushik</b>Lead Product Owner</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“The Marathon pushed me out of my comfort zone. I attended the live sessions, followed the content engine, and within a month I saw a change in my profile, my thinking and my confidence.”</blockquote>
+          <figcaption><img src="assets/faces/priyanka.png" alt=""><span><b>Priyanka</b>Data Engineer</span><i class="tq-flag" role="img" aria-label="United Kingdom" title="United Kingdom"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“Posting consistently helped me understand my network and who I’m really writing for. Now I have real conversations with founders and senior professionals.”</blockquote>
+          <figcaption><img src="assets/faces/sattyam.png" alt=""><span><b>Sattyam</b>Freelancer</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq tq--real">
+          <blockquote>“Commenting and DMs used to scare me. The Marathon gave me the confidence to start, and that led to a volunteer role at an AI company, working directly with the founder.”</blockquote>
+          <figcaption><img src="assets/faces/shailesh.png" alt=""><span><b>Shailesh</b>AI Engineer</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+        <figure class="tq">
+          <span class="tq-ph">Placeholder quote</span>
+          <blockquote>Vijay’s quote goes here: the first paid side project that came through reputation.</blockquote>
+          <figcaption><img src="assets/faces/vijay.png" alt=""><span><b>Vijay</b>Product Owner</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i></figcaption>
+        </figure>
+    </div></div>
+  </div>
+</section>
+
+<!-- FINAL: Reputation Tribe -->
+<section class="band end-cta" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h">Join the Reputation Tribe.</h2>
+    <p>200+ people have already started building, sharing and networking.</p>
+    <div class="btn-row">
+      <a class="btn btn--accent" href="reputation-tribe.html">Join the Reputation Tribe</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>The Second Income Project</b>
+        <p class="legal">An initiative by AtliQ Technologies</p>
+      </div>
+      <div>
+        <h4>Programmes</h4>
+        <ul><li><a href="https://app.tsiproject.com/">Mini Marathon</a></li><li><a href="personal-branding-cohort.html">Personal Branding Cohort</a></li><li><a href="programmes.html">Micro-Entrepreneurship Cohort</a></li><li><a href="reputation-tribe.html">Reputation Tribe</a></li></ul>
+      </div>
+      <div>
+        <h4>Read</h4>
+        <ul><li><a href="about.html">About us</a></li><li><a href="https://substack.com/@winwithbhawin" target="_blank" rel="noopener">Bhawin on Substack</a></li><li><a href="https://www.linkedin.com/in/bhawin2008/" target="_blank" rel="noopener">Bhawin on LinkedIn</a></li></ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul><li><a href="#">Contact</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Refunds</a></li></ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 The Second Income Project. Built in India.</div>
+  </div>
+</footer>
+
+<div class="mbar"><span>Three ways to start</span><a href="#programmes-slider">Find your programme</a></div>
+
+
+
+<script>
+(function () {
+  var d = document.getElementById('drawer'), b = document.getElementById('burger'), c = document.getElementById('drawer-close');
+  if (!d || !b) return;
+  function open() { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; c.focus(); }
+  function shut() { d.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; b.focus(); }
+  b.addEventListener('click', open);
+  c.addEventListener('click', shut);
+  d.querySelector('.scrim').addEventListener('click', shut);
+  Array.prototype.forEach.call(d.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { d.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.classList.contains('open')) shut(); });
+})();
+</script>
+
+
+<script>
+/* voices: duplicate each row once so the loop is seamless */
+document.querySelectorAll('.mq-track').forEach(function (tr) {
+  Array.prototype.slice.call(tr.children).forEach(function (c) { var d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); tr.appendChild(d); });
+});
+</script>
+
+<script>
+/* today vs with: draw highlights once when the section appears */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('anim');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+  }, { threshold: .3 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.querySelector('.slider'); if (!root) return;
+  var vp = root.querySelector('.sl-viewport'), track = root.querySelector('.sl-track');
+  var slides = root.querySelectorAll('.slide'), dots = root.querySelectorAll('.sl-dots button');
+  var i = 0, timer = null;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    var s = slides[i];
+    var x = s.offsetLeft - (vp.clientWidth - s.offsetWidth) / 2;
+    track.style.transform = 'translateX(' + (-x) + 'px)';
+    Array.prototype.forEach.call(slides, function (el, k) { el.classList.toggle('is-active', k === i); el.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    Array.prototype.forEach.call(dots, function (d, k) { d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  function play() { if (still) return; stop(); timer = setInterval(function () { go(i + 1); }, 6000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  Array.prototype.forEach.call(root.querySelectorAll('.sl-arrow'), function (b) { b.addEventListener('click', function () { go(i + Number(b.dataset.dir)); play(); }); });
+  Array.prototype.forEach.call(dots, function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
+  Array.prototype.forEach.call(slides, function (s, k) { s.addEventListener('click', function (e) { if (k !== i) { e.preventDefault(); go(k); play(); } }, true); });
+  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', stop);
+  var sx = null;
+  vp.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  vp.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); play(); } sx = null; });
+  window.addEventListener('resize', function () { go(i); });
+  window.addEventListener('load', function () { go(i); });
+  go(0); play();
+})();
+</script>
+<script>
+(function(){var n=document.querySelector('.nd');if(!n)return;var b=n.querySelector('.nd-btn');
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
+n.addEventListener('focusout',function(e){if(!n.contains(e.relatedTarget))set(false);});})();
+</script>
