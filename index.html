@@ -358,6 +358,11 @@ h1,h2,h3{letter-spacing:-.03em}
 .rt-vwho{position:absolute;left:18px;bottom:18px;right:18px;z-index:1;display:flex;align-items:center;gap:12px}
 .rt-vwho span{font-size:12.5px;color:rgba(255,255,255,.7)}
 .rt-vwho b{color:var(--white)}
+.rt--video .rv-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.rt-vwho{z-index:3;pointer-events:none}.rt-vwho .tq-li{pointer-events:auto}
+.rt .tq-flag{margin-left:auto;align-self:center;flex:none;width:26px;height:18px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(17,17,17,.12);display:block}
+.rt-vwho .tq-flag{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.rt .tq-li{flex:none;width:22px;height:22px;border-radius:4px;display:block;margin-left:-2px}
 .rt-ph{position:absolute;left:18px;top:18px;z-index:1;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 @media (max-width:900px){.rgrid3{grid-template-columns:1fr;max-width:520px;margin-inline:auto}.rt{min-height:240px}}
 
@@ -664,36 +669,39 @@ h1,h2,h3{letter-spacing:-.03em}
       <figure class="rt rt--text">
         <span class="rt-metric">Talks with founders</span>
         <blockquote>“Once I knew who I was posting for, I got the opportunity to have real conversations with founders and senior professionals.”</blockquote>
-        <figcaption><img src="assets/faces/sattyam.png" alt=""><span><b>Sattyam</b>Freelancer</span></figcaption>
+        <figcaption><img src="assets/faces/sattyam.png" alt=""><span><b>Sattyam</b>Freelancer</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i><a class="tq-li" href="https://www.linkedin.com/in/sattyam-samania-3691711b9" target="_blank" rel="noopener" aria-label="Sattyam on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 8.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19.4 13.8c0-2.6-1.4-4.5-3.9-4.5-1.2 0-2.1.6-2.5 1.3V9.5h-2.4V19h2.5v-4.9c0-1.3.5-2.3 1.7-2.3 1.2 0 1.6.9 1.6 2.3V19h2.5v-5.2z"/></svg></a></figcaption>
       </figure>
-      <a class="rt rt--video" href="#" aria-label="Play Mohammed’s story (video coming soon)">
+      <div class="rt rt--video">
+        <a class="rv-link" href="#" aria-label="Play Mohammed’s story (video coming soon)"></a>
         <span class="rv-dur">1:24</span>
         <span class="rv-play"></span>
-        <span class="rt-vwho"><img src="assets/faces/mohammed.png" alt=""><span><b>Mohammed Basharul Khan</b>Solution Analyst</span></span>
+        <span class="rt-vwho"><img src="assets/faces/mohammed.png" alt=""><span><b>Mohammed Basharul Khan</b>Solution Analyst</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i><a class="tq-li" href="https://www.linkedin.com/in/mohamed-basharul-khan" target="_blank" rel="noopener" aria-label="Mohammed Basharul Khan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 8.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19.4 13.8c0-2.6-1.4-4.5-3.9-4.5-1.2 0-2.1.6-2.5 1.3V9.5h-2.4V19h2.5v-4.9c0-1.3.5-2.3 1.7-2.3 1.2 0 1.6.9 1.6 2.3V19h2.5v-5.2z"/></svg></a></span>
         <span class="rt-ph">Video placeholder</span>
-      </a>
+      </div>
       <figure class="rt rt--text">
         <span class="rt-metric">10 profile audits</span>
         <blockquote>“I completed 10 LinkedIn profile audits, and my connections now say they see me everywhere. It gave me the confidence to become a LinkedIn consultant.”</blockquote>
-        <figcaption><img src="assets/faces/revathi.png" alt=""><span><b>Revathi</b>Data Analyst</span></figcaption>
+        <figcaption><img src="assets/faces/revathi.png" alt=""><span><b>Revathi</b>Data Analyst</span><i class="tq-flag" role="img" aria-label="United States" title="United States"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#B22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3C3B6E"/></svg></i><a class="tq-li" href="https://www.linkedin.com/in/revathis2024" target="_blank" rel="noopener" aria-label="Revathi on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 8.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19.4 13.8c0-2.6-1.4-4.5-3.9-4.5-1.2 0-2.1.6-2.5 1.3V9.5h-2.4V19h2.5v-4.9c0-1.3.5-2.3 1.7-2.3 1.2 0 1.6.9 1.6 2.3V19h2.5v-5.2z"/></svg></a></figcaption>
       </figure>
-      <a class="rt rt--video" href="#" aria-label="Play Rohith’s story (video coming soon)">
+      <div class="rt rt--video">
+        <a class="rv-link" href="#" aria-label="Play Rohith’s story (video coming soon)"></a>
         <span class="rv-dur">1:05</span>
         <span class="rv-play"></span>
-        <span class="rt-vwho"><img src="assets/faces/rohith.png" alt=""><span><b>Rohith</b>BI Analyst</span></span>
+        <span class="rt-vwho"><img src="assets/faces/rohith.png" alt=""><span><b>Rohith</b>BI Analyst</span><i class="tq-flag" role="img" aria-label="United Kingdom" title="United Kingdom"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/></svg></i><a class="tq-li" href="https://www.linkedin.com/in/rohithganesh" target="_blank" rel="noopener" aria-label="Rohith on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 8.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19.4 13.8c0-2.6-1.4-4.5-3.9-4.5-1.2 0-2.1.6-2.5 1.3V9.5h-2.4V19h2.5v-4.9c0-1.3.5-2.3 1.7-2.3 1.2 0 1.6.9 1.6 2.3V19h2.5v-5.2z"/></svg></a></span>
         <span class="rt-ph">Video placeholder</span>
-      </a>
+      </div>
       <figure class="rt rt--text">
         <span class="rt-metric">Now on the core team</span>
         <blockquote>“I quit my tech job without a plan. Building my reputation in public got me onto the Reputation Tribe’s core team.”</blockquote>
-        <figcaption><img src="assets/host-mainak.png" alt=""><span><b>Mainak Banerjee</b>Community Architect, Reputation Tribe</span></figcaption>
+        <figcaption><img src="assets/host-mainak.png" alt=""><span><b>Mainak Banerjee</b>Community Architect, Reputation Tribe</span><i class="tq-flag" role="img" aria-label="India" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg></i><a class="tq-li" href="https://www.linkedin.com/in/themainakb" target="_blank" rel="noopener" aria-label="Mainak Banerjee on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 8.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19.4 13.8c0-2.6-1.4-4.5-3.9-4.5-1.2 0-2.1.6-2.5 1.3V9.5h-2.4V19h2.5v-4.9c0-1.3.5-2.3 1.7-2.3 1.2 0 1.6.9 1.6 2.3V19h2.5v-5.2z"/></svg></a></figcaption>
       </figure>
-      <a class="rt rt--video" href="#" aria-label="Play Saranya’s story (video coming soon)">
+      <div class="rt rt--video">
+        <a class="rv-link" href="#" aria-label="Play Saranya’s story (video coming soon)"></a>
         <span class="rv-dur">1:38</span>
         <span class="rv-play"></span>
-        <span class="rt-vwho"><img src="assets/faces/saranya.png" alt=""><span><b>Saranya</b>IT Business Analyst</span></span>
+        <span class="rt-vwho"><img src="assets/faces/saranya.png" alt=""><span><b>Saranya</b>IT Business Analyst</span><i class="tq-flag" role="img" aria-label="United Kingdom" title="United Kingdom"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/></svg></i><a class="tq-li" href="https://www.linkedin.com/in/sara-mithzz" target="_blank" rel="noopener" aria-label="Saranya on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.5H4.6V19h2.5V9.5zM5.85 8.4a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9zM19.4 13.8c0-2.6-1.4-4.5-3.9-4.5-1.2 0-2.1.6-2.5 1.3V9.5h-2.4V19h2.5v-4.9c0-1.3.5-2.3 1.7-2.3 1.2 0 1.6.9 1.6 2.3V19h2.5v-5.2z"/></svg></a></span>
         <span class="rt-ph">Video placeholder</span>
-      </a>
+      </div>
     </div>
   </div>
 </section>
