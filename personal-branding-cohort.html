@@ -392,10 +392,12 @@ h1,h2,h3{letter-spacing:-.03em}
 .cal-recico{display:grid!important;place-items:center!important;padding:0!important}
 .cal-recico svg{grid-area:1/1;width:24px;height:24px;transform:translateX(1.5px)}
 /* calendar spacing: equal rows so the months line up */
-#happens .cal-col{padding:22px 22px 24px}
-#happens .cal-h{padding:0 12px 16px}
-#happens .cal-col ul{gap:10px}
-#happens .cal-col li{grid-template-columns:64px minmax(0,1fr);align-items:start;align-content:center;min-height:80px;padding:12px 14px;row-gap:3px}
+#happens .cal-col{padding:18px 18px 20px}
+#happens .cal-h{padding:0 10px 10px}
+#happens .cal-col ul{gap:4px}
+#happens .cal-col li{grid-template-columns:58px minmax(0,1fr);align-items:start;align-content:center;min-height:0;padding:9px 10px;row-gap:1px}
+#happens .cal-col li span{line-height:1.35}
+@media (min-width:861px){#happens .cal-cols{grid-template-rows:auto repeat(5,auto);row-gap:4px}#happens .cal-col{grid-row:1/-1}#happens .cal-col:not(:last-child){display:grid;grid-template-rows:subgrid}#happens .cal-col:not(:last-child) ul{display:contents}#happens .cal-col li{align-content:center}}
 #happens .cal-col time{padding-top:2px}
 #happens .cal-col li em{line-height:1.4}
 #happens .cal-recbox{padding:14px 16px;gap:14px}
@@ -613,7 +615,7 @@ h1,h2,h3{letter-spacing:-.03em}
     <h2 class="h2" id="happens-h">Eight Saturdays and two bonuses, dated.</h2>
     <div class="cal">
       <div class="cal-bar"><span class="cal-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Cohort calendar · Feb–Apr 2027</b><span class="cal-meta"><span class="cal-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Every Saturday · 8–10 PM IST · Online</span></span></div>
-      <div class="cal-cols"><div class="cal-col"><div class="cal-h"><b>February</b><span>Month one</span></div><ul><li><time>Sat 6</time><span>Session 1</span><em>Your positioning</em></li><li><time>Sat 13</time><span>Session 2</span><em>Choosing your platforms</em></li><li><time>Sat 20</time><span>Session 3</span><em>Your story and content pillars</em></li><li><time>Sat 27</time><span>Session 4</span><em>The content creation system</em></li><li class="rv"><time>Sun 28</time><span>Bonus session 1</span><em>Become a known voice in the rooms that matter</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>March</b><span>Month two</span></div><ul><li><time>Sat 6</time><span>Session 5</span><em>What to publish where</em></li><li><time>Sat 13</time><span>Session 6</span><em>Building credibility assets</em></li><li><time>Sat 20</time><span>Session 7</span><em>Build the network that changes your career</em></li><li><time>Sat 27</time><span>Session 8</span><em>Turning reputation into opportunity</em></li><li class="rv"><time>Sun 28</time><span>Bonus session 2</span><em>Build a lead magnet that brings opportunity to you</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>April</b><span>After the eight weeks</span></div><ul><li class="sp"><time>From 1</time><span>Support month</span><em>Your pod and manager stay with you</em></li><li class="end"><time>Sat 3</time><span>Closing session</span><em>The cohort concludes</em></li></ul><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg><i></i></span><div><b>Every session is recorded</b><span>Recording access for <strong>6 months</strong> from the start of the cohort.</span></div></div><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><b>2 review sessions every month</b><span>Wins, challenges and a recap with your pod.</span></div></div></div></div>
+      <div class="cal-cols"><div class="cal-col"><div class="cal-h"><b>February</b><span>Month one</span></div><ul><li><time>Sat 6</time><span>Your positioning</span><em>Session 1</em></li><li><time>Sat 13</time><span>Choosing your platforms</span><em>Session 2</em></li><li><time>Sat 20</time><span>Your story and content pillars</span><em>Session 3</em></li><li><time>Sat 27</time><span>The content creation system</span><em>Session 4</em></li><li class="rv"><time>Sun 28</time><span>Become a known voice in the rooms that matter</span><em>Bonus session 1</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>March</b><span>Month two</span></div><ul><li><time>Sat 6</time><span>What to publish where</span><em>Session 5</em></li><li><time>Sat 13</time><span>Building credibility assets</span><em>Session 6</em></li><li><time>Sat 20</time><span>Build the network that changes your career</span><em>Session 7</em></li><li><time>Sat 27</time><span>Turning reputation into opportunity</span><em>Session 8</em></li><li class="rv"><time>Sun 28</time><span>Build a lead magnet that brings opportunity to you</span><em>Bonus session 2</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>April</b><span>After the eight weeks</span></div><ul><li class="sp"><time>From 1</time><span>Support month</span><em>Your pod and manager stay with you</em></li><li class="end"><time>Sat 3</time><span>Closing session</span><em>The cohort concludes</em></li></ul><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg><i></i></span><div><b>Every session is recorded</b><span>Recording access for <strong>6 months</strong> from the start of the cohort.</span></div></div><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><b>2 review sessions every month</b><span>Wins, challenges and a recap with your pod.</span></div></div></div></div>
     </div>
   </div>
 </section>
@@ -768,7 +770,7 @@ h1,h2,h3{letter-spacing:-.03em}
         <li><span><b>8 live Saturdays + 2 bonus sessions</b>, 8–10 PM IST, online, built around a full-time job.</span></li>
         <li><span><b>Every session recorded</b>, available for 6 months from the start of the cohort.</span></li>
         <li><span><b>An accountability manager</b>, a 1-on-1 every month, and a monthly group call with Bhawin.</span></li>
-        <li><span><b>Your full fee carries over</b> as a scholarship if you go on to the Micro-Entrepreneurship Cohort in April.</span></li>
+        <li><span><b>Your full fee carries over</b> as a scholarship if you go on to the Micro-Entrepreneurship Cohort in May.</span></li>
         <li><span><b>You stay in the Reputation Tribe</b> for as long as you want, after the eight weeks.</span></li>
       </ul>
     </div>
@@ -807,7 +809,7 @@ h1,h2,h3{letter-spacing:-.03em}
       <details><summary>I’m a fresher. Will I be out of my depth?</summary><p>No. The pods are split by exactly this. You’ll be with other freshers, not with people fifteen years ahead of you.</p></details>
       <details><summary>Do I have to leave my job?</summary><p>No. The whole cohort is built around a full-time job. If anybody tells you that you should quit, walk away from them.</p></details>
       <details><summary>Is there a refund?</summary><p>No. Entry is by interview precisely so that neither of us ends up in that conversation. If you’re unsure, bring every question to your 20-minute conversation before you pay anything.</p></details>
-      <details><summary>What happens after the eight weeks?</summary><p>The Micro-Entrepreneurship Cohort opens in April, and your full Personal Branding Cohort fee carries across as a scholarship. You also stay in the Reputation Tribe for as long as you want.</p></details>
+      <details><summary>What happens after the eight weeks?</summary><p>The Micro-Entrepreneurship Cohort opens in May, and your full Personal Branding Cohort fee carries across as a scholarship. You also stay in the Reputation Tribe for as long as you want.</p></details>
     </div>
   </div>
 </section>
