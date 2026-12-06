@@ -80,6 +80,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .ticket .ck{width:24px;height:24px;background:var(--lime);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .ticket b{display:block;font-size:17px;font-weight:800}
 .ticket span.s{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.5}
+.ap-left{display:grid;gap:14px;margin-top:28px}
+.ap-left .pe,.ap-left .seats-live{margin-top:0}
+.opens-card{border-radius:16px}
+.inc-h{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-top:28px}
+.apply .inc-list{margin-top:18px;gap:14px}
 .finish{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
 @media (max-width:760px){.finish{grid-template-columns:1fr;gap:24px}}
 
@@ -91,7 +96,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .apply ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
 .apply li{font-size:16px;color:var(--night-muted);display:flex;gap:10px}
 .apply li b{color:var(--night-fg)}
-.apply-side{display:grid;gap:24px}
 .apply-head{grid-column:1/-1;margin-bottom:-24px}
 /* this page: every section title on one line on desktop */
 @media (min-width:901px){.h2{max-width:none!important}.faq-grid{grid-template-columns:1fr!important;gap:28px!important}}
@@ -777,7 +781,7 @@ h1,h2,h3{letter-spacing:-.03em}
       <div class="eyebrow">Grab your seat</div>
       <h2 class="big" id="apply-h">Become one of the 70 <span>who start on 6 February.</span></h2>
     </div>
-    <div>
+    <div class="ap-left">
       <div class="pe">
         <span class="pe-tag">Early bird · till 6 January</span>
         <div class="pe-row"><b>₹9,000</b><s aria-label="Regular price ₹11,500">₹11,500</s></div>
@@ -787,7 +791,14 @@ h1,h2,h3{letter-spacing:-.03em}
         <div class="sl-top"><b id="seats-num">70 seats</b><span id="seats-sub">Applications open 7 December 2026</span></div>
         <div class="sl-track"><i id="seats-bar"></i></div>
       </div>
-      <ul>
+      <div class="opens-card">
+        <h3>Applications open on 7 December 2026.</h3>
+        <p>The application form opens here soon. Questions until then: <a href="mailto:support@tsiproject.com">support@tsiproject.com</a>.</p>
+      </div>
+    </div>
+    <div>
+      <h3 class="inc-h">What’s included</h3>
+      <ul class="inc-list">
         <li><span><b>All inclusive.</b> You only pay after the interview says yes.</span></li>
         <li><span><b>70 seats</b>, split into pods by stage: senior professional, fresher or freelancer.</span></li>
         <li><span><b>8 live Saturdays + 2 bonus sessions</b>, 8–10 PM IST, online, built around a full-time job.</span></li>
@@ -796,12 +807,6 @@ h1,h2,h3{letter-spacing:-.03em}
         <li><span><b>Your full fee carries over</b> as a scholarship if you go on to the Micro-Entrepreneurship Cohort in May.</span></li>
         <li><span><b>You stay in the Reputation Tribe</b> for as long as you want, after the eight weeks.</span></li>
       </ul>
-    </div>
-    <div class="apply-side">
-      <div class="opens-card">
-        <h3>Applications open on 7 December 2026.</h3>
-        <p>The application form opens here soon. Questions until then: <a href="mailto:support@tsiproject.com">support@tsiproject.com</a>.</p>
-      </div>
     </div>
   </div>
 </section>
