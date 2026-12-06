@@ -81,11 +81,9 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 |---|---|---|
 | All pages | Footer: Contact, Terms, Privacy, Refunds | Real pages or URLs |
 | Home | "AtliQ Technologies" | AtliQ website URL |
-| Programmes | LinkedIn Marathon: "Read more" | Page or URL |
-| Programmes | Two-day workshop: "Read more" | Page or URL |
-| Programmes | Retreat: "Register interest" | Form or URL |
-| Programmes | Micro-Entrepreneurship Cohort: "Read more" | Page or URL |
 | Personal Branding Cohort | "Take the Reputation Test" | Reputation Test link (marked `TODO` in the HTML) |
+
+On the Programmes page, the LinkedIn Marathon, Two-day workshop, Retreat and Micro-Entrepreneurship Cohort cards show "Coming soon" (`.go--soon`) instead of a link. Swap in a real link when each page is ready.
 
 ### 3. Forms (front-end only right now)
 
@@ -93,7 +91,7 @@ The form only checks the fields and then shows a thank-you message. **Nothing is
 
 | Page | Form | Fields | Needs |
 |---|---|---|---|
-| Reputation Tribe | City map form (`#city-form`) | name, city, email | Backend or API route |
+| Reputation Tribe | City chapters form (`#city-form`) | name, email, phone, city (dropdown), message (optional) | Backend or API route |
 
 The Personal Branding Cohort page has no application form yet. The "Applications open on 7 December 2026" card in `#apply` is where the form (or a link to it) should go when applications open.
 

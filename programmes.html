@@ -103,6 +103,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fee{background:var(--white);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;position:sticky;top:96px}
 .fee .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .fee .price{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.fee .price s{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--muted);margin-left:8px;text-decoration-thickness:2px;vertical-align:middle}
 .fee .incl{font-size:13.5px;color:var(--muted);margin-top:6px}
 .fee dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
 .fee dt{font-size:13.5px;color:var(--muted)}
@@ -137,6 +138,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .card .for{font-size:13px;border-top:1px solid var(--rule);padding-top:12px}
 .card .for b{font-weight:800}
 .card a.go{font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}
+.card .go--soon{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.card .go--soon::before{content:"";width:7px;height:7px;border-radius:50%;background:#A0AEC0}
 .card[hidden]{display:none!important}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}}
@@ -415,8 +418,8 @@ h1,h2,h3{letter-spacing:-.03em}
     </div>
     <aside class="fee" aria-label="Personal Branding Cohort fee and details">
       <div class="label">Fee</div>
-      <div class="price">₹9,000</div>
-      <div class="incl"><strong>Early bird till 23 Dec.</strong> Then ₹11,500. All inclusive.</div>
+      <div class="price">₹9,000 <s aria-label="Original price ₹11,500">₹11,500</s></div>
+      <div class="incl"><strong>Early bird till 23 Dec.</strong> Original price ₹11,500 after that. All inclusive.</div>
       <dl>
         <dt>Starts</dt><dd>Sat 6 Feb 2027</dd>
         <dt>Runs for</dt><dd>8 weeks</dd>
@@ -496,7 +499,7 @@ h1,h2,h3{letter-spacing:-.03em}
           <div class="dates">Dates announced soon</div>
           <p>Thirty days of posting, scored, with a leaderboard and a group that notices when you miss. Mainak came through this one, and now he co-hosts.</p>
           <div class="for"><b>Best for:</b> building the daily habit</div>
-          <a class="go" href="#">Read more</a>
+          <span class="go go--soon">Coming soon</span>
         </div>
       </article>
       <article class="card" data-t="person">
@@ -513,7 +516,7 @@ h1,h2,h3{letter-spacing:-.03em}
           <div class="dates">Dates announced soon</div>
           <p>Two days in one room, building your profile and your first month of content while Bhawin watches over your shoulder. You leave with the work done.</p>
           <div class="for"><b>Best for:</b> people who want it done in one go</div>
-          <a class="go" href="#">Read more</a>
+          <span class="go go--soon">Coming soon</span>
         </div>
       </article>
       <article class="card" data-t="person">
@@ -525,12 +528,12 @@ h1,h2,h3{letter-spacing:-.03em}
           <g stroke="#111111" stroke-width="1.5"><rect x="130" y="112" width="22" height="16" fill="#FFE11B"/></g>
         </svg></div>
         <div class="body">
-          <div class="row"><span class="tag tag--soon">Register interest</span><span class="fmt">In person · location announced soon</span></div>
+          <div class="row"><span class="tag tag--soon">Coming soon</span><span class="fmt">In person · location announced soon</span></div>
           <h3>Retreat</h3>
           <div class="dates">Dates announced soon</div>
           <p>A few days away from the job, with a small group, deciding what you’re actually going to build. For people who have run out of road thinking alone.</p>
           <div class="for"><b>Best for:</b> deciding your next move</div>
-          <a class="go" href="#">Register interest</a>
+          <span class="go go--soon">Coming soon</span>
         </div>
       </article>
       <article class="card" data-t="online">
@@ -545,7 +548,7 @@ h1,h2,h3{letter-spacing:-.03em}
           <div class="dates">From May 2027</div>
           <p>Turn the attention into something people actually buy. Your full Personal Branding Cohort fee carries over as a scholarship.</p>
           <div class="for"><b>Best for:</b> people who post consistently and want income</div>
-          <a class="go" href="#">Read more</a>
+          <span class="go go--soon">Coming soon</span>
         </div>
       </article>
     </div>

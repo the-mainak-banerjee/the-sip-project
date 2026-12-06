@@ -100,6 +100,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .fee{background:var(--white);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;position:sticky;top:96px}
 .fee .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .fee .price{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.fee .price s{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--muted);margin-left:8px;text-decoration-thickness:2px;vertical-align:middle}
 .fee .incl{font-size:13.5px;color:var(--muted);margin-top:6px}
 .fee dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
 .fee dt{font-size:13.5px;color:var(--muted)}
@@ -119,7 +120,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .founder{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
 .founder > *{min-width:0}
 .founder .prose{margin-top:20px}
-.bcard{display:block;border-radius:20px;overflow:hidden}
+.bcard{display:block;border-radius:20px;overflow:hidden;border:1px solid #D3E0F2}
 .bcard img{display:block;width:100%;height:auto}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .facts span,.facts a{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--rule-2);padding:8px 12px}
@@ -725,8 +726,8 @@ h1,h2,h3{letter-spacing:-.03em}
     </div>
     <aside class="fee" aria-label="Personal Branding Cohort fee and details">
       <div class="label">Fee</div>
-      <div class="price">₹9,000</div>
-      <div class="incl"><strong>Early bird till 23 Dec.</strong> Then ₹11,500. All inclusive.</div>
+      <div class="price">₹9,000 <s aria-label="Original price ₹11,500">₹11,500</s></div>
+      <div class="incl"><strong>Early bird till 23 Dec.</strong> Original price ₹11,500 after that. All inclusive.</div>
       <dl>
         <dt>Starts</dt><dd>Sat 6 Feb 2027</dd>
         <dt>Runs for</dt><dd>8 weeks</dd>
