@@ -83,7 +83,7 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 | All pages | Footer: Contact, Terms, Privacy, Refunds | Real pages or URLs |
 | Home | "AtliQ Technologies" | AtliQ website URL |
 | Personal Branding Cohort, LinkedIn Marathon | "Take the Reputation Test" | Reputation Test link (marked `TODO` in the HTML) |
-| LinkedIn Marathon | "Register on KonfHub" (`#apply`) | KonfHub link for the January edition (it points to the December edition now, marked `TODO`) |
+| LinkedIn Marathon | "Register now" (`#apply`) | Registration link for the January edition (it points to the December edition on KonfHub now, marked `TODO`) |
 | LinkedIn Marathon | Calendar (`#happens`), Session 6 | Date of the concluding session (shows `[Date]`) |
 
 On the Programmes page, the Two-day workshop, Retreat and Micro-Entrepreneurship Cohort cards show "Coming soon" (`.go--soon`) instead of a link. Swap in a real link when each page is ready.
