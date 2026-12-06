@@ -71,8 +71,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media (max-width:520px){.support{grid-template-columns:1fr}}
 
 /* OUTCOMES */
-.outcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.outcome > *{min-width:0}
 .ticket{background:var(--white);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--accent)}
 .ticket .top{background:var(--ink);color:var(--paper);padding:16px 22px;display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .ticket .top span:last-child{color:var(--lime)}
@@ -82,8 +80,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .ticket .ck{width:24px;height:24px;background:var(--lime);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .ticket b{display:block;font-size:17px;font-weight:800}
 .ticket span.s{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.5}
-.nopromise{margin-top:28px;background:var(--paper-2);padding:20px 22px;font-size:15px;line-height:1.6}
-.nopromise b{color:var(--accent)}
 
 /* APPLY */
 .apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
@@ -93,19 +89,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .apply ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
 .apply li{font-size:16px;color:var(--night-muted);display:flex;gap:10px}
 .apply li b{color:var(--night-fg)}
+.apply-side{display:grid;gap:24px}
+.apply-head{grid-column:1/-1;margin-bottom:-24px}
+/* this page: every section title on one line on desktop */
+@media (min-width:901px){.h2{max-width:none!important}.faq-grid{grid-template-columns:1fr!important;gap:28px!important}}
+#happens .cal-col li em{white-space:normal;overflow:visible;text-overflow:clip}
+.opens-card{background:var(--paper);color:var(--ink);padding:28px}
+.opens-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.opens-card p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:10px}
+.opens-card a{color:var(--ink)}
+.apply-side .ticket ul{margin:0;display:block;padding:8px 22px 14px}
+.apply-side .ticket li{font-size:inherit;color:inherit;display:grid;gap:12px}
+.apply-side .ticket li::before{content:none}
+.apply-side .ticket li b{color:var(--ink)}
 .apply li::before{content:"";width:8px;height:8px;background:var(--lime);margin-top:7px;flex:none}
-form{background:var(--paper);color:var(--ink);padding:28px;display:grid;gap:16px}
-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:grid;gap:6px;font-size:13px;font-weight:700}
-input,select,textarea{font-family:inherit;font-size:15px;padding:12px 13px;border:1px solid var(--rule-2);background:var(--white);color:var(--ink);width:100%;min-width:0}
-textarea{resize:vertical;min-height:84px}
-form .btn{width:100%}
-form small{font-size:12.5px;color:var(--muted);line-height:1.5}
-.done{background:var(--paper);color:var(--ink);padding:28px}
-.done h3{font-size:24px;font-weight:800}
-.done p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:10px}
 @media (max-width:900px){.apply{grid-template-columns:1fr;gap:32px}}
-@media (max-width:520px){form .row2{grid-template-columns:1fr}}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
@@ -252,8 +250,6 @@ h1,h2,h3{letter-spacing:-.03em}
 
 /* ===== round 4 ===== */
 
-.nopromise{background:var(--white)!important;border:1px solid var(--rule);border-radius:12px}
-@media (max-width:860px){.outcome{grid-template-columns:1fr!important;gap:32px!important}}
 
 /* room v2: bigger Bhawin card */
 
@@ -263,11 +259,6 @@ h1,h2,h3{letter-spacing:-.03em}
 .ap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .ap-card{background:var(--white);border:1px solid var(--rule);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
 .ap-card:hover{transform:translateY(-3px);border-color:#C7D6EA}
-.ap-vis{position:relative;height:190px;display:grid;place-items:center;background-color:#F5F8FD;background-image:radial-gradient(#CBD8EA 1px,transparent 1px);background-size:16px 16px;border-bottom:1px solid var(--rule);overflow:hidden}
-.ap-vis::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(245,248,253,0) 30%,#F5F8FD 85%);pointer-events:none}
-.ap-vis > *{position:relative;z-index:1}
-.ap-chip{position:absolute!important;z-index:2;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--white);border:1px solid #D5E2F2;border-radius:99px;padding:4px 10px}
-.ap-chip--tl{top:14px;left:14px}
 .ap-body{padding:22px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .ap-n{font-family:var(--display);font-size:13px;font-weight:800;color:var(--accent);background:#E8F0FA;border-radius:8px;padding:3px 8px}
 .ap-body h3{font-size:21px;margin:12px 0 0}
@@ -275,40 +266,8 @@ h1,h2,h3{letter-spacing:-.03em}
 .ap-body > :last-child{margin-top:16px}
 .ap-when{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-2);border-radius:99px;padding:6px 12px}
 .ap-when::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.ap-form{width:190px;background:var(--white);border:1px solid #D5E2F2;border-radius:14px;padding:10px 12px 12px;box-shadow:0 12px 30px -12px rgba(10,102,194,.35);transform:rotate(-2deg)}
-.ap-bar{display:flex;align-items:center;gap:4px;margin-bottom:8px}
-.ap-bar i{width:6px;height:6px;border-radius:50%;background:#D5E2F2}
-.ap-bar span{margin-left:6px;font-size:10px;font-weight:800;color:var(--muted)}
-.ap-f{margin-top:6px}
-.ap-f em{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--muted)}
-.ap-f s{display:block;height:9px;border-radius:5px;background:#EEF3FA;margin-top:3px}
-.ap-f s.tall{height:20px}
-.ap-submit{margin-top:9px;display:inline-block;font-size:10px;font-weight:800;background:var(--lime);border-radius:99px;padding:4px 12px}
-.ap-call{display:flex;align-items:center;gap:12px}
-.ap-tile{width:80px;height:96px;border-radius:14px;background:linear-gradient(160deg,#2C83DB,#0A66C2);display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 12px 26px -12px rgba(10,102,194,.5)}
-.ap-tile img{width:60px;height:60px;object-fit:cover;border-radius:50%;margin-top:10px;background:#fff}
-.ap-tile span{font-size:10px;font-weight:800;color:#fff;margin-top:auto;padding-bottom:7px}
-.ap-tile--you{background:var(--ink);justify-content:center}
-.ap-tile--you b{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:12px;color:var(--ink)}
-.ap-wave{display:flex;align-items:center;gap:3px;height:40px}
-.ap-wave i{width:4px;border-radius:3px;background:var(--accent);animation:apw 1.1s ease-in-out infinite}
-.ap-wave i:nth-child(1){height:10px}.ap-wave i:nth-child(2){height:22px;animation-delay:.1s}.ap-wave i:nth-child(3){height:32px;animation-delay:.2s}.ap-wave i:nth-child(4){height:18px;animation-delay:.3s}.ap-wave i:nth-child(5){height:28px;animation-delay:.4s}.ap-wave i:nth-child(6){height:14px;animation-delay:.5s}.ap-wave i:nth-child(7){height:8px;animation-delay:.6s}
-@keyframes apw{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.ap-wave i{animation:none}.ap-card{transition:none}}
-.ap-seat{display:flex;flex-direction:column;gap:10px;width:220px}
-.ap-ticket{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 12px 28px -12px rgba(17,17,17,.5)}
-.ap-tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-.ap-tick svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.ap-ticket b{display:block;font-size:12.5px}
-.ap-ticket em{display:block;font-style:normal;font-size:10px;color:#C9D3E0}
-.ap-pod{background:var(--white);border:1px solid #D5E2F2;border-radius:14px;padding:8px 12px 8px 14px;display:flex;align-items:center;justify-content:space-between}
-.ap-pod > span{font-size:10px;font-weight:800;color:var(--muted)}
-.ap-pod div{display:flex}
-.ap-pod i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:grid;place-items:center;font-style:normal;font-size:8.5px;font-weight:800;color:#fff;background:#0A66C2}
-.ap-pod i:nth-child(2){background:#2C83DB}.ap-pod i:nth-child(3){background:#5B9BD5}.ap-pod i:nth-child(4){background:#084E96}
-.ap-pod i.you{background:var(--lime);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
 @media (max-width:900px){.ap-grid{grid-template-columns:1fr}}
-.ap-vis{padding-top:26px}
 .ap-body .st-btn{padding:10px 20px!important;font-size:14px!important}
 
 /* RNR v3: bold dark panel */
@@ -336,10 +295,6 @@ h1,h2,h3{letter-spacing:-.03em}
 @media (max-width:760px){.rx-row{grid-template-columns:1fr}.rx-row::before{display:none}.rx-col + .rx-col{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.rx-col{padding:22px 20px}.rx-l{font-size:84px}.rx-moat{justify-content:flex-start;text-align:left}.rx-moat span{display:block;margin:2px 0 0}}
 @media (prefers-reduced-motion:reduce){.rx-l{transition:none}}
 /* how to apply: two team photos */
-.ap-tile--team{width:110px!important}
-.ap-duo{display:flex;margin-top:12px}
-.ap-duo img{width:52px!important;height:52px!important;margin:0!important;border:2px solid #fff;border-radius:50%;object-fit:cover;background:#fff}
-.ap-duo img + img{margin-left:-12px!important}
 /* hero strip sits on the seam between hero and RNR */
 
 #rnr{padding-top:calc(clamp(64px,8vw,112px) + 48px)!important}
@@ -393,6 +348,7 @@ h1,h2,h3{letter-spacing:-.03em}
 .cal-recbox b{display:block;font-size:15px;color:#fff}
 .cal-recbox span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#B9C6D6}
 .cal-recbox strong{color:var(--lime)}
+.cal-recbox + .cal-recbox{margin-top:10px}
 @media (max-width:860px){
 .cal-cols{display:block!important;overflow:visible!important}
 .cal-col{padding:16px 14px 18px!important}
@@ -448,6 +404,7 @@ h1,h2,h3{letter-spacing:-.03em}
 .tm-lrole{display:block;font-size:13px;font-weight:600;color:#A9CBF0;margin-top:2px}
 .tm-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
 .tm-stats span{font-size:12px;color:#B9C6D6}
+.tm-mission{margin:10px 0 0;font-size:13.5px;line-height:1.45;font-weight:600;color:#fff}
 .tm-stats b{font-family:var(--display);font-size:16px;color:var(--lime);margin-right:5px}
 .tm-side{display:grid;gap:12px;grid-template-rows:repeat(3,1fr)}
 .tm-card{position:relative;display:flex;gap:16px;align-items:center;background:var(--white);border:1px solid var(--rule);border-radius:20px;padding:16px 18px;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
@@ -579,7 +536,7 @@ h1,h2,h3{letter-spacing:-.03em}
 <!-- NAV -->
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="The Second Income Project, home"><img src="assets/tsi-mark.svg" alt="" width="38" height="38"><span class="bt"><b>The Second Income Project</b><span>by AtliQ Technologies</span></span></a>
+    <a class="brand" href="index.html" aria-label="The Second Income Project, home"><img src="assets/tsi-mark.svg" alt="" width="38" height="38"><span class="bt"><b>The Second Income Project</b></span></a>
     <nav class="navlinks" aria-label="Main">
       <div class="nd"><button class="nd-btn is-current" type="button" aria-expanded="false" aria-haspopup="true">Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nd-menu"><div class="nd-list"><a href="personal-branding-cohort.html" aria-current="page">Personal Branding Cohort</a><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="programmes.html">All programmes</a></div></div></div>
       <a href="reputation-tribe.html">Reputation Tribe</a>
@@ -593,7 +550,7 @@ h1,h2,h3{letter-spacing:-.03em}
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="scrim"></div>
   <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="phead"><div class="pbrand"><img src="assets/tsi-mark.svg" alt="" width="32" height="32"><div><b>The Second Income Project</b><span>by AtliQ Technologies</span></div></div><button class="close" id="drawer-close" type="button" aria-label="Close menu">×</button></div>
+    <div class="phead"><div class="pbrand"><img src="assets/tsi-mark.svg" alt="" width="32" height="32"><div><b>The Second Income Project</b></div></div><button class="close" id="drawer-close" type="button" aria-label="Close menu">×</button></div>
     <nav aria-label="Mobile">
       <a href="index.html">Home</a>
       <details class="dd is-current" open><summary>Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="personal-branding-cohort.html" aria-current="page">Personal Branding Cohort</a><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="programmes.html">All programmes</a></details>
@@ -623,10 +580,10 @@ h1,h2,h3{letter-spacing:-.03em}
         <div class="pass-back" aria-hidden="true"></div>
         <div class="pass">
           <div class="pass-top"><span>Personal Branding Cohort</span><b>Cohort 1</b></div>
-          <div class="pass-date">Sat 9 Jan 2027<small>First session · 8:00–10:00 PM IST · Online</small></div>
+          <div class="pass-date">Sat 6 Feb 2027<small>First session · 8:00–10:00 PM IST · Online</small></div>
           <div class="pass-rows">
-            <div><span>Sessions</span><b>8 live sessions + 2 reviews</b></div>
-            <div><span>Fee</span><b>₹9,000 till 15 Dec, then ₹11,500</b></div>
+            <div><span>Sessions</span><b>8 live + 2 bonus sessions</b></div>
+            <div><span>Fee</span><b>₹9,000 till 23 Dec, then ₹11,500</b></div>
             <div><span>Entry</span><b>Short interview</b></div>
           </div>
           <div class="pass-perf" aria-hidden="true"></div>
@@ -638,6 +595,18 @@ h1,h2,h3{letter-spacing:-.03em}
   </div>
 </section>
 
+
+<!-- SCHEDULE -->
+<section class="band" id="happens" aria-labelledby="happens-h">
+  <div class="wrap">
+    <div class="eyebrow">What actually happens</div>
+    <h2 class="h2" id="happens-h">Eight Saturdays and two bonuses, dated.</h2>
+    <div class="cal">
+      <div class="cal-bar"><span class="cal-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Cohort calendar · Feb–Apr 2027</b><span class="cal-meta"><span class="cal-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Every Saturday · 8–10 PM IST · Online</span></span></div>
+      <div class="cal-cols"><div class="cal-col"><div class="cal-h"><b>February</b><span>Month one</span></div><ul><li><time>Sat 6</time><span>Session 1</span><em>Your positioning</em></li><li><time>Sat 13</time><span>Session 2</span><em>Choosing your platforms</em></li><li><time>Sat 20</time><span>Session 3</span><em>Your story and content pillars</em></li><li><time>Sat 27</time><span>Session 4</span><em>The content creation system</em></li><li class="rv"><time>Sun 28</time><span>Bonus session 1</span><em>Become a known voice in the rooms that matter</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>March</b><span>Month two</span></div><ul><li><time>Sat 6</time><span>Session 5</span><em>What to publish where</em></li><li><time>Sat 13</time><span>Session 6</span><em>Building credibility assets</em></li><li><time>Sat 20</time><span>Session 7</span><em>Build the network that changes your career</em></li><li><time>Sat 27</time><span>Session 8</span><em>Turning reputation into opportunity</em></li><li class="rv"><time>Sun 28</time><span>Bonus session 2</span><em>Build a lead magnet that brings opportunity to you</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>April</b><span>After the eight weeks</span></div><ul><li class="sp"><time>From 1</time><span>Support month</span><em>Your pod and manager stay with you</em></li><li class="end"><time>Sat 3</time><span>Closing session</span><em>The cohort concludes</em></li></ul><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg><i></i></span><div><b>Every session is recorded</b><span>Recording access for <strong>6 months</strong> from the start of the cohort.</span></div></div><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><b>2 review sessions every month</b><span>Wins, challenges and a recap with your pod.</span></div></div></div></div>
+    </div>
+  </div>
+</section>
 
 <!-- RNR FRAMEWORK -->
 <section class="band band--alt" id="rnr" aria-labelledby="rnr-h">
@@ -654,35 +623,13 @@ h1,h2,h3{letter-spacing:-.03em}
   </div>
 </section>
 
-<!-- SCHEDULE -->
-<section class="band" id="happens" aria-labelledby="happens-h">
-  <div class="wrap">
-    <div class="eyebrow">What actually happens</div>
-    <h2 class="h2" id="happens-h">Eight Saturdays and two reviews, dated.</h2>
-    <div class="cal">
-      <div class="cal-bar"><span class="cal-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Cohort calendar · Jan–Mar 2027</b><span class="cal-meta"><span class="cal-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Every Saturday · 8–10 PM IST · Online</span></span></div>
-      <div class="cal-cols"><div class="cal-col"><div class="cal-h"><b>January</b><span>Month one</span></div><ul><li><time>Sat 9</time><span>Session 1</span><em>[Session topic]</em></li><li><time>Sat 16</time><span>Session 2</span><em>[Session topic]</em></li><li><time>Sat 23</time><span>Session 3</span><em>[Session topic]</em></li><li><time>Sat 30</time><span>Session 4</span><em>[Session topic]</em></li><li class="rv"><time>Sun 31</time><span>Review and audit</span><em>Wins, challenges, recap</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>February</b><span>Month two</span></div><ul><li><time>Sat 6</time><span>Session 5</span><em>[Session topic]</em></li><li><time>Sat 13</time><span>Session 6</span><em>[Session topic]</em></li><li><time>Sat 20</time><span>Session 7</span><em>[Session topic]</em></li><li><time>Sat 27</time><span>Session 8</span><em>[Session topic]</em></li><li class="rv"><time>Sun 28</time><span>Review and audit</span><em>Wins, challenges, recap</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>March</b><span>After the eight weeks</span></div><ul><li class="sp"><time>From 1</time><span>Support month</span><em>Your pod and manager stay with you</em></li><li class="end"><time>Sat 6</time><span>Closing session</span><em>The cohort concludes</em></li></ul><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg><i></i></span><div><b>Every session is recorded</b><span>Recording access for <strong>6 months</strong> from the start of the cohort.</span></div></div></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- HOW TO GET IN -->
-<section class="band band--alt how-short" id="how" aria-labelledby="how-h">
+<section class="band how-short" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="eyebrow">How to apply</div>
-    <h2 class="h2" id="how-h">Three simple steps <br>to join the cohort.</h2>
+    <h2 class="h2" id="how-h">Three simple steps to join the cohort.</h2>
     <div class="ap-grid">
       <article class="ap-card">
-        <div class="ap-vis" aria-hidden="true">
-          <div class="ap-form">
-            <div class="ap-bar"><i></i><i></i><i></i><span>Application</span></div>
-            <div class="ap-f"><em>Name</em><s></s></div>
-            <div class="ap-f"><em>LinkedIn profile</em><s></s></div>
-            <div class="ap-f"><em>Why now?</em><s class="tall"></s></div>
-            <div class="ap-submit">Submit</div>
-          </div>
-          <span class="ap-chip ap-chip--tl">10 min</span>
-        </div>
         <div class="ap-body">
           <span class="ap-n">01</span>
           <h3>Apply</h3>
@@ -691,14 +638,6 @@ h1,h2,h3{letter-spacing:-.03em}
         </div>
       </article>
       <article class="ap-card">
-        <div class="ap-vis" aria-hidden="true">
-          <div class="ap-call">
-            <div class="ap-tile ap-tile--team"><div class="ap-duo"><img src="assets/host-mainak.png" alt=""><img src="assets/host-virat.png" alt=""></div><span>Our team</span></div>
-            <div class="ap-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="ap-tile ap-tile--you"><b>You</b></div>
-          </div>
-          <span class="ap-chip ap-chip--tl">20 min call</span>
-        </div>
         <div class="ap-body">
           <span class="ap-n">02</span>
           <h3>A conversation</h3>
@@ -707,17 +646,11 @@ h1,h2,h3{letter-spacing:-.03em}
         </div>
       </article>
       <article class="ap-card">
-        <div class="ap-vis" aria-hidden="true">
-          <div class="ap-seat">
-            <div class="ap-ticket"><span class="ap-tick"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><div><b>Seat confirmed</b><em>Personal Branding Cohort</em></div></div>
-            <div class="ap-pod"><span>Your pod</span><div><i>AK</i><i>SR</i><i>PM</i><i>RV</i><i class="you">You</i></div></div>
-          </div>
-        </div>
         <div class="ap-body">
           <span class="ap-n">03</span>
           <h3>Your seat, and your pod</h3>
           <p>Pay, join your pod, meet your manager.</p>
-          <span class="ap-when">Before 9 January</span>
+          <span class="ap-when">Before 6 February</span>
         </div>
       </article>
     </div>
@@ -725,7 +658,7 @@ h1,h2,h3{letter-spacing:-.03em}
 </section>
 
 <!-- SUPPORT -->
-<section class="band" aria-labelledby="sup-h">
+<section class="band band--alt" aria-labelledby="sup-h">
   <div class="wrap">
     <div class="eyebrow">Between the Saturdays</div>
     <h2 class="h2" id="sup-h">This is where it actually works.</h2>
@@ -777,34 +710,11 @@ h1,h2,h3{letter-spacing:-.03em}
   </div>
 </section>
 
-<!-- OUTCOMES -->
-<section class="band band--alt" aria-labelledby="out-h">
-  <div class="wrap outcome">
-    <div>
-      <h2 class="h2" id="out-h">What you finish with.</h2>
-      <p class="lede">Not a certificate. Assets you own and a system you can run on your own.</p>
-      <div class="nopromise"><b>We do not promise you a job or clients.</b> We promise you will finish looking like the person worth hiring, worth buying from, worth paying attention to. The opportunities follow that.</div>
-    </div>
-    <div class="ticket">
-      <div class="top"><span>In two months, you walk away with</span></div>
-      <ul>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A LinkedIn profile that works like a brand, not a resume.</b><span class="s">Rewritten headline, about section and featured area, positioned around the one thing you want to be known for.</span></div></li>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>The skill of content marketing and storytelling.</b><span class="s">You learn to turn your experience into stories people stop scrolling for, and to market yourself through content without ever sounding like an ad. The one skill that keeps paying you long after the cohort ends.</span></div></li>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A content system you can run forever.</b><span class="s">Your own bank of hooks, formats and a weekly rhythm. You never sit staring at a blank screen again.</span></div></li>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A second channel started.</b><span class="s">A newsletter or long-form articles, so your reputation is not renting space on one platform.</span></div></li>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A warm outreach system.</b><span class="s">A repeatable, non-cringe way to start conversations with the people who matter, so you are not only waiting for inbound people to show up.</span></div></li>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A group of people building alongside you.</b><span class="s">You finish with a small circle who started where you did and kept going, not a cohort you forget. The people you lean on when the job hunt gets lonely.</span></div></li>
-        <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>An art of networking through comments, DMs and posting.</b><span class="s">A psychology-driven system for networking where people will not just remember your name, they remember how you engage super meaningfully with them.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- PEOPLE -->
 <section class="band" id="room" aria-labelledby="room-h">
   <div class="wrap">
     <div class="eyebrow">Who is in the room</div>
-    <h2 class="h2" id="room-h">Meet the team <br>behind your cohort.</h2>
+    <h2 class="h2" id="room-h">Meet the team behind your cohort.</h2>
     <div class="tm">
       <article class="tm-lead">
         <div class="tm-photo"><img src="assets/bhawin.png" alt="Bhawin Patel"></div>
@@ -813,6 +723,7 @@ h1,h2,h3{letter-spacing:-.03em}
           <h3>Bhawin Patel</h3>
           <span class="tm-lrole">Founder, AtliQ Technologies · Co-builder of Codebasics</span>
           <div class="tm-stats"><span><b>85K+</b>LinkedIn followers (personal + company)</span><span><b>3,000+</b>professionals trained</span><span><b>2</b>companies built</span></div>
+          <p class="tm-mission">Building India’s first personal branding community for tech professionals.</p>
         </div>
       </article>
       <div class="tm-side">
@@ -827,13 +738,15 @@ h1,h2,h3{letter-spacing:-.03em}
 <!-- APPLY -->
 <section class="band band--night" id="apply" aria-labelledby="apply-h">
   <div class="wrap apply">
-    <div>
+    <div class="apply-head">
       <div class="eyebrow">Grab your seat</div>
-      <h2 class="big" id="apply-h">Become one of the 50<br><span>who start on 9 January.</span></h2>
+      <h2 class="big" id="apply-h">Become one of the 50 <span>who start on 6 February.</span></h2>
+    </div>
+    <div>
       <div class="pe">
-        <span class="pe-tag">Early bird · till 15 December</span>
+        <span class="pe-tag">Early bird · till 23 December</span>
         <div class="pe-row"><b>₹9,000</b><s aria-label="Regular price ₹11,500">₹11,500</s></div>
-        <p>The price goes up to ₹11,500 from 16 December.</p>
+        <p>The price goes up to ₹11,500 from 24 December.</p>
       </div>
       <div class="seats-live" id="seats-live" data-taken="0" data-total="50">
         <div class="sl-top"><b id="seats-num">50 seats</b><span id="seats-sub">Applications open 7 December 2026</span></div>
@@ -842,35 +755,29 @@ h1,h2,h3{letter-spacing:-.03em}
       <ul>
         <li><span><b>All inclusive.</b> You only pay after the interview says yes.</span></li>
         <li><span><b>50 seats</b>, split into pods by stage: senior professional, fresher or freelancer.</span></li>
-        <li><span><b>8 live Saturdays + 2 monthly reviews</b>, 8–10 PM IST, online, built around a full-time job.</span></li>
+        <li><span><b>8 live Saturdays + 2 bonus sessions</b>, 8–10 PM IST, online, built around a full-time job.</span></li>
         <li><span><b>Every session recorded</b>, available for 6 months from the start of the cohort.</span></li>
         <li><span><b>An accountability manager</b>, a 1-on-1 every month, and a monthly group call with Bhawin.</span></li>
         <li><span><b>Your full fee carries over</b> as a scholarship if you go on to the Micro-Entrepreneurship Cohort in April.</span></li>
         <li><span><b>You stay in the Reputation Tribe</b> for as long as you want, after the eight weeks.</span></li>
       </ul>
     </div>
-    <div id="apply-box">
-      <form id="apply-form" novalidate>
-        <div class="row2">
-          <label for="ap-name">Your name<input id="ap-name" type="text" required></label>
-          <label for="ap-email">Email<input id="ap-email" type="email" required></label>
-        </div>
-        <label for="ap-li">LinkedIn profile URL<input id="ap-li" type="url" placeholder="linkedin.com/in/…"></label>
-        <label for="ap-stage">Where are you now?
-          <select id="ap-stage" required>
-            <option value="">Choose one</option>
-            <option>Senior professional</option>
-            <option>Fresher</option>
-            <option>Freelancer</option>
-          </select>
-        </label>
-        <label for="ap-known">What do you want to be known for?<textarea id="ap-known" placeholder="One or two lines is enough."></textarea></label>
-        <button class="btn btn--accent" type="submit">Send my application</button>
-        <small>No payment now. If we think it’s a fit, we’ll book a 20-minute call.</small>
-      </form>
-      <div class="done" id="apply-done" hidden>
-        <h3>Thanks. You’re on the list.</h3>
-        <p>Applications open on 7 December 2026. We’ll email you then to book your 20-minute conversation.</p>
+    <div class="apply-side">
+      <div class="opens-card">
+        <h3>Applications open on 7 December 2026.</h3>
+        <p>The application form opens here soon. Questions until then: <a href="mailto:support@tsiproject.com">support@tsiproject.com</a>.</p>
+      </div>
+      <div class="ticket">
+        <div class="top"><span>What you finish with</span></div>
+        <ul>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A LinkedIn profile that works like a brand, not a resume.</b><span class="s">Rewritten headline, about section and featured area, positioned around the one thing you want to be known for.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>The skill of content marketing and storytelling.</b><span class="s">You learn to turn your experience into stories people stop scrolling for, and to market yourself through content without ever sounding like an ad. The one skill that keeps paying you long after the cohort ends.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A content system you can run forever.</b><span class="s">Your own bank of hooks, formats and a weekly rhythm. You never sit staring at a blank screen again.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A second channel started.</b><span class="s">A newsletter or long-form articles, so your reputation is not renting space on one platform.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A warm outreach system.</b><span class="s">A repeatable, non-cringe way to start conversations with the people who matter, so you are not only waiting for inbound people to show up.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A group of people building alongside you.</b><span class="s">You finish with a small circle who started where you did and kept going, not a cohort you forget. The people you lean on when the job hunt gets lonely.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>An art of networking through comments, DMs and posting.</b><span class="s">A psychology-driven system for networking where people will not just remember your name, they remember how you engage super meaningfully with them.</span></div></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -932,21 +839,7 @@ h1,h2,h3{letter-spacing:-.03em}
   </div>
 </footer>
 
-<div class="mbar"><span>₹9,000 till 15 Dec · 50 seats</span><a href="#apply">Grab your seat</a></div>
-
-<script>
-document.getElementById('apply-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target, ok = true;
-  ['ap-name', 'ap-email', 'ap-stage'].forEach(function (id) {
-    var i = document.getElementById(id);
-    var bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value));
-    i.style.borderColor = bad ? '#0A66C2' : '';
-    if (bad) ok = false;
-  });
-  if (ok) { f.hidden = true; document.getElementById('apply-done').hidden = false; }
-});
-</script>
+<div class="mbar"><span>₹9,000 till 23 Dec · 50 seats</span><a href="#apply">Grab your seat</a></div>
 
 <script>
 (function () {

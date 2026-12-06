@@ -41,7 +41,7 @@ Only the assets these pages use are included. Put them in `public/assets/` in Ne
   - Programmes dropdown and mobile drawer (all pages)
   - Home: programme slider, results section, voices marquee
   - Programmes: the "Where should I start?" picker (`#choose`) and the filter tabs on the programme cards
-  - Personal Branding Cohort: FAQ accordions and the application form
+  - Personal Branding Cohort: FAQ accordions
   - Reputation Tribe: the city map form
 
 ## Design rules (please keep these)
@@ -76,13 +76,7 @@ All video tiles are design placeholders right now. Each one shows a play button,
 
 When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.lbl`) and use a real thumbnail frame from the video.
 
-### 2. Placeholder text (content needed from the team)
-
-| Page | Where | What's missing |
-|---|---|---|
-| Personal Branding Cohort | Calendar (`#happens`) | 8 × `[Session topic]`, one for each Saturday session |
-
-### 3. Links that still go to `#`
+### 2. Links that still go to `#`
 
 | Page | Link | Needs |
 |---|---|---|
@@ -94,16 +88,17 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 | Programmes | Micro-Entrepreneurship Cohort: "Read more" | Page or URL |
 | Personal Branding Cohort | "Take the Reputation Test" | Reputation Test link (marked `TODO` in the HTML) |
 
-### 4. Forms (front-end only right now)
+### 3. Forms (front-end only right now)
 
-Both forms only check the fields and then show a thank-you message. **Nothing is sent or saved.**
+The form only checks the fields and then shows a thank-you message. **Nothing is sent or saved.**
 
 | Page | Form | Fields | Needs |
 |---|---|---|---|
-| Personal Branding Cohort | Application form (`#apply-form`) | name, email, LinkedIn URL, stage, what you want to be known for | Backend or API route (Google Sheet, CRM, email) plus spam protection |
 | Reputation Tribe | City map form (`#city-form`) | name, city, email | Backend or API route |
 
-### 5. Before going live
+The Personal Branding Cohort page has no application form yet. The "Applications open on 7 December 2026" card in `#apply` is where the form (or a link to it) should go when applications open.
+
+### 4. Before going live
 
 - [ ] Add SEO meta: description, Open Graph image, favicon (use `assets/tsi-mark.svg`)
 - [ ] Use `next/image` for the photos (the faces are PNGs; convert them to WebP/AVIF)
