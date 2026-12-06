@@ -88,12 +88,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .apply ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
 .apply li{font-size:16px;color:var(--night-muted);display:flex;gap:10px}
 .apply li b{color:var(--night-fg)}
-.apply-side{display:grid;gap:24px}
+
 .apply-head{grid-column:1/-1;margin-bottom:-24px}
 /* this page: every section title on one line on desktop */
 @media (min-width:901px){.h2{max-width:none!important}.faq-grid{grid-template-columns:1fr!important;gap:28px!important}}
-#happens .cal-col li em{white-space:normal;overflow:visible;text-overflow:clip}
-.opens-card{background:var(--paper);color:var(--ink);padding:28px}
+
+.opens-card{background:var(--paper);color:var(--ink);padding:28px;border-radius:16px}
 .opens-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .opens-card p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:10px}
 .opens-card a{color:var(--ink)}
@@ -196,7 +196,6 @@ h1,h2,h3{letter-spacing:-.03em}
 
 /* ===== round 1: RNR, recordings, early bird, seats ===== */
 
-
 /* ===== round 2: compact compare inside "Between the Saturdays", short how-to-apply, reputation test ===== */
 .vsx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
 .vsx div{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;color:var(--muted)}
@@ -204,7 +203,6 @@ h1,h2,h3{letter-spacing:-.03em}
 .vsx .vsx-us{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .vsx .vsx-us span{color:var(--lime)}
 @media (max-width:760px){.vsx{grid-template-columns:1fr}}
-.how-short{padding-top:clamp(48px,6vw,72px)!important;padding-bottom:clamp(48px,6vw,72px)!important}
 
 .rtest{padding-top:48px!important;padding-bottom:56px!important}
 .rtest-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -226,6 +224,48 @@ h1,h2,h3{letter-spacing:-.03em}
 .gd-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .gd b{display:block;font-family:var(--display);font-size:19px;line-height:1.2;margin-top:3px}
 .gd p{margin:4px 0 0;font-size:14px;line-height:1.45}
+/* curriculum: session accordion */
+.cur{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;margin-top:40px;align-items:start}
+.cur-card{background:var(--night);color:var(--night-fg);border-radius:18px;padding:26px}
+@media (min-width:901px){.cur-card{position:sticky;top:96px}}
+.cur-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--lime);border-radius:99px;padding:4px 10px}
+.cur-card ul{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:18px}
+.cur-card li{display:flex;gap:14px;align-items:flex-start}
+.cur-ic{flex:none;width:38px;height:38px;border-radius:10px;background:rgba(255,225,27,.12);display:flex;align-items:center;justify-content:center}
+.cur-ic svg{width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cur-card b{display:block;font-size:16px}
+.cur-card li span:not(.cur-ic){display:block;font-size:14px;color:var(--night-muted);margin-top:2px}
+.cur-card .btn{width:100%;justify-content:center}
+.mods{display:grid;gap:12px}
+.mod{background:var(--white);border:1px solid var(--rule);border-radius:16px;transition:border-color .2s}
+.mod[open]{border-color:var(--ink)}
+.mod summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:18px 20px}
+.mod summary::-webkit-details-marker{display:none}
+.mod-n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:16px}
+.mod[open] .mod-n{background:var(--lime)}
+.mod-t{flex:1;min-width:0}
+.mod-t small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.mod-t b{display:block;font-family:var(--display);font-size:18px;line-height:1.3;margin-top:2px}
+.mod-ic{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);position:relative}
+.mod-ic::before,.mod-ic::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.8px;background:var(--ink);transform:translate(-50%,-50%)}
+.mod-ic::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.mod[open] .mod-ic::after{transform:translate(-50%,-50%)}
+.mod-body{list-style:none;margin:0;padding:4px 20px 20px 80px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.mod-body li{display:flex;gap:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.mod-body .ck{flex:none;width:20px;height:20px;margin-top:1px;background:var(--lime);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+@media (max-width:900px){.cur{grid-template-columns:1fr;gap:24px}}
+@media (max-width:620px){.mod summary{padding:16px;gap:12px}.mod-n{width:38px;height:38px;font-size:14px}.mod-t b{font-size:16px}.mod-body{grid-template-columns:1fr;padding:0 16px 18px 16px}}
+/* join: cards left, pointers right */
+.ap-left{display:grid;gap:14px;margin-top:28px}
+.ap-left .pe,.ap-left .gd{margin-top:0}
+.inc-h{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-top:28px}
+.apply .inc-list{margin-top:18px;gap:14px}
+.bonus{margin-top:28px;display:flex;gap:16px;align-items:flex-start;border:1px solid var(--lime);background:rgba(255,225,27,.07);border-radius:16px;padding:20px}
+.bonus-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--lime);display:flex;align-items:center;justify-content:center}
+.bonus-ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bonus-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.bonus b{display:block;font-family:var(--display);font-size:18px;line-height:1.3;color:var(--white);margin-top:4px}
+.bonus p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--night-muted)}
 .finish{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
 @media (max-width:760px){.finish{grid-template-columns:1fr;gap:24px}}
 
@@ -237,25 +277,11 @@ h1,h2,h3{letter-spacing:-.03em}
 
 /* ===== round 4 ===== */
 
-
 /* room v2: bigger Bhawin card */
 
 .rl-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--lime);border-radius:99px;padding:4px 10px}
 
 /* how to apply v2: cards with mini mockups */
-.ap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.ap-card{background:var(--white);border:1px solid var(--rule);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
-.ap-card:hover{transform:translateY(-3px);border-color:#C7D6EA}
-.ap-body{padding:22px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.ap-n{font-family:var(--display);font-size:13px;font-weight:800;color:var(--accent);background:#E8F0FA;border-radius:8px;padding:3px 8px}
-.ap-body h3{font-size:21px;margin:12px 0 0}
-.ap-body p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-.ap-body > :last-child{margin-top:16px}
-.ap-when{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-2);border-radius:99px;padding:6px 12px}
-.ap-when::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
-@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
-@media (max-width:900px){.ap-grid{grid-template-columns:1fr}}
-.ap-body .st-btn{padding:10px 20px!important;font-size:14px!important}
 
 /* RNR v3: bold dark panel */
 /* how to apply: two team photos */
@@ -265,97 +291,15 @@ h1,h2,h3{letter-spacing:-.03em}
 
 /* schedule option B: compact calendar window */
 
-.cal{margin-top:28px;background:#0B0F17;border-radius:22px;overflow:hidden;border:1px solid #1E2633;position:relative;isolation:isolate}
-.cal::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 220px at 15% 0%,rgba(44,131,219,.25),transparent 70%),radial-gradient(500px 200px at 95% 100%,rgba(255,221,0,.10),transparent 70%)}
-.cal-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #1E2633;background:rgba(255,255,255,.02);flex-wrap:wrap}
-.cal-dots{display:flex;gap:6px}
-.cal-dots i{width:10px;height:10px;border-radius:50%;background:#2A3343}
-.cal-bar > b{font-size:13px;font-weight:700;color:#E6ECF4}
-.cal-meta{margin-left:auto;display:flex;gap:18px;font-size:12.5px;color:#9AA7B8;flex-wrap:wrap}
-.cal-meta strong{color:#fff}
-
 @keyframes recp{0%{box-shadow:0 0 0 0 rgba(255,77,77,.6)}70%{box-shadow:0 0 0 8px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
-.cal-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.cal-col{padding:18px 18px 20px;min-width:0}
-.cal-col + .cal-col{border-left:1px solid #1E2633}
-.cal-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 8px 12px}
-.cal-h b{font-family:var(--display);font-size:20px;font-weight:800;color:#fff}
-.cal-h span{font-size:11.5px;font-weight:700;color:#6F7D90;text-transform:uppercase;letter-spacing:.06em}
-.cal-col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.cal-col li{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:10px;align-items:baseline;padding:9px 8px;border-radius:10px;transition:background .15s ease}
-.cal-col li:hover{background:rgba(255,255,255,.05)}
-.cal-col time{grid-row:span 2;font-size:12px;font-weight:800;letter-spacing:.04em;color:#7FB6F0;text-transform:uppercase}
-.cal-col li span{font-size:14px;font-weight:700;color:#E6ECF4}
-.cal-col li em{font-style:normal;font-size:12.5px;color:#6F7D90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal-col li.end time{color:var(--lime)}
-.cal-col li.sp{background:rgba(44,131,219,.10);box-shadow:inset 0 0 0 1px rgba(44,131,219,.3)}
-.cal-col li.end{background:var(--lime)}
-.cal-col li.end time,.cal-col li.end span,.cal-col li.end em{color:var(--ink)}
-@media (max-width:860px){.cal-cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.cal-col{flex:0 0 86%;scroll-snap-align:start}.cal-meta{margin-left:0;width:100%;gap:10px}}
 
 /* calendar option: recording card, time icon, stacked on mobile */
-.cal-time{display:inline-flex;align-items:center;gap:7px;color:#E6ECF4}
-.cal-time svg{width:16px;height:16px;fill:none;stroke:#7FB6F0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.cal-col{display:flex;flex-direction:column}
-.cal-recbox{margin-top:auto;display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:linear-gradient(135deg,rgba(44,131,219,.22),rgba(44,131,219,.06));box-shadow:inset 0 0 0 1px rgba(127,182,240,.35)}
-.cal-recico{position:relative;flex:none;width:46px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
-.cal-recico svg{display:block;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.cal-recico i{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#FF4D4D;border:2px solid #0B0F17;animation:recp 1.8s ease-out infinite}
-.cal-recbox b{display:block;font-size:15px;color:#fff}
-.cal-recbox span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#B9C6D6}
-.cal-recbox strong{color:var(--lime)}
-.cal-recbox + .cal-recbox{margin-top:10px}
-@media (max-width:860px){
-.cal-cols{display:block!important;overflow:visible!important}
-.cal-col{padding:16px 14px 18px!important}
-.cal-col + .cal-col{border-left:0!important;border-top:1px solid #1E2633}
-.cal-recbox{margin-top:12px}}
-@media (prefers-reduced-motion:reduce){.cal-recico i{animation:none}}
 
 /* calendar option: light card on the page background */
-#happens .cal{background:var(--paper-2);border:1px solid #D3E0F2}
-#happens .cal::before{background:radial-gradient(600px 220px at 12% 0%,rgba(10,102,194,.10),transparent 70%)}
-#happens .cal-bar{background:rgba(255,255,255,.55);border-bottom:1px solid #D3E0F2}
-#happens .cal-dots i{background:#C3D3EA}
-#happens .cal-bar > b{color:var(--ink)}
-#happens .cal-time{color:var(--ink)}
-#happens .cal-time svg{stroke:var(--accent)}
-#happens .cal-col + .cal-col{border-color:#D3E0F2}
-#happens .cal-h b{color:var(--ink)}
-#happens .cal-h span{color:var(--muted)}
-#happens .cal-col li:hover{background:rgba(255,255,255,.8)}
-#happens .cal-col time{color:var(--accent)}
-#happens .cal-col li span{color:var(--ink)}
-#happens .cal-col li em{color:var(--muted)}
-#happens .cal-col li.sp{background:var(--white);box-shadow:inset 0 0 0 1px #BFD3EE}
-#happens .cal-col li.end{background:var(--lime)}
-#happens .cal-col li.end time,#happens .cal-col li.end span,#happens .cal-col li.end em{color:var(--ink)}
-#happens .cal-recbox{background:var(--white);box-shadow:inset 0 0 0 1px #BFD3EE,0 10px 24px -16px rgba(10,102,194,.5)}
-#happens .cal-recico{background:var(--accent)}
-#happens .cal-recico svg{stroke:#fff}
-#happens .cal-recico i{border-color:#fff}
-#happens .cal-recbox b{color:var(--ink)}
-#happens .cal-recbox span{color:var(--muted)}
-#happens .cal-recbox strong{color:var(--accent)}
-@media (max-width:860px){#happens .cal-col + .cal-col{border-top-color:#D3E0F2}}
+
 /* calendar: dark title bar, centred recording icon */
-#happens .cal-bar{background:#0B0F17!important;border-bottom:1px solid #0B0F17!important}
-#happens .cal-dots i{background:#2A3343!important}
-#happens .cal-bar > b,#happens .cal-time{color:#E6ECF4!important}
-#happens .cal-time svg{stroke:#7FB6F0!important}
-.cal-recico{display:grid!important;place-items:center!important;padding:0!important}
-.cal-recico svg{grid-area:1/1;width:24px;height:24px;transform:translateX(1.5px)}
+
 /* calendar spacing: equal rows so the months line up */
-#happens .cal-col{padding:18px 18px 20px}
-#happens .cal-h{padding:0 10px 10px}
-#happens .cal-col ul{gap:4px}
-#happens .cal-col li{grid-template-columns:58px minmax(0,1fr);align-items:start;align-content:center;min-height:0;padding:9px 10px;row-gap:1px}
-#happens .cal-col li span{line-height:1.35}
-@media (min-width:861px){#happens .cal-cols{grid-template-rows:auto repeat(5,auto);row-gap:4px}#happens .cal-col{grid-row:1/-1}#happens .cal-col:not(:last-child){display:grid;grid-template-rows:subgrid}#happens .cal-col:not(:last-child) ul{display:contents}#happens .cal-col li{align-content:center}}
-#happens .cal-col time{padding-top:2px}
-#happens .cal-col li em{line-height:1.4}
-#happens .cal-recbox{padding:14px 16px;gap:14px}
-#happens .cal-recbox + .cal-recbox{margin-top:10px}
-@media (max-width:860px){#happens .cal-col{padding:18px 16px 20px}#happens .cal-col li{min-height:0}#happens .cal-recbox{margin-top:12px}}
 
 /* team option B: bento */
 .tm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:28px}
@@ -398,7 +342,7 @@ h1,h2,h3{letter-spacing:-.03em}
 
 /* BUTTONS: match app.tsiproject.com (flat pills, no border, no drop shadow) */
 .btn{border:0;box-shadow:none;border-radius:999px;font-family:var(--display);font-weight:600;transform:none;text-align:center;justify-content:center;align-items:center}
-.end .btn{text-align:center}
+
 .btn:hover,.btn:active{transform:none;box-shadow:none}
 .btn--accent{background:var(--lime);color:var(--ink);box-shadow:none}
 .btn--accent:hover{background:#F5D500;color:var(--ink)}
@@ -479,7 +423,7 @@ h1,h2,h3{letter-spacing:-.03em}
 .drawer nav .dd a{font-size:16px;font-weight:700;letter-spacing:0;padding:12px 0 12px 16px;border-bottom:0}
 .drawer nav .dd a:last-child{padding-bottom:18px}
 /* marathon: 3 rows per calendar column */
-@media (min-width:861px){#happens .cal-cols{grid-template-rows:none}#happens .cal-col{grid-row:auto}#happens .cal-col:not(:last-child){display:block}#happens .cal-col:not(:last-child) ul{display:grid}#happens .cal-h{min-height:34px}}
+
 </style>
 </head>
 <body>
@@ -489,7 +433,7 @@ h1,h2,h3{letter-spacing:-.03em}
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="The Second Income Project, home"><img src="assets/tsi-mark.svg" alt="" width="38" height="38"><span class="bt"><b>The Second Income Project</b></span></a>
     <nav class="navlinks" aria-label="Main">
-      <div class="nd"><button class="nd-btn is-current" type="button" aria-expanded="false" aria-haspopup="true">Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nd-menu"><div class="nd-list"><a href="linkedin-marathon.html" aria-current="page">LinkedIn Marathon</a><a href="personal-branding-cohort.html">Personal Branding Cohort</a><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="programmes.html">All programmes</a></div></div></div>
+      <div class="nd"><button class="nd-btn is-current" type="button" aria-expanded="false" aria-haspopup="true">Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nd-menu"><div class="nd-list"><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="linkedin-marathon.html" aria-current="page">LinkedIn Marathon</a><a href="personal-branding-cohort.html">Personal Branding Cohort</a><a href="programmes.html">All programmes</a></div></div></div>
       <a href="reputation-tribe.html">Reputation Tribe</a>
       <a href="about.html">About</a>
     </nav>
@@ -504,7 +448,7 @@ h1,h2,h3{letter-spacing:-.03em}
     <div class="phead"><div class="pbrand"><img src="assets/tsi-mark.svg" alt="" width="32" height="32"><div><b>The Second Income Project</b></div></div><button class="close" id="drawer-close" type="button" aria-label="Close menu">×</button></div>
     <nav aria-label="Mobile">
       <a href="index.html">Home</a>
-      <details class="dd is-current" open><summary>Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="linkedin-marathon.html" aria-current="page">LinkedIn Marathon</a><a href="personal-branding-cohort.html">Personal Branding Cohort</a><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="programmes.html">All programmes</a></details>
+      <details class="dd is-current" open><summary>Programmes <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="https://app.tsiproject.com/">Mini Marathon</a><a href="linkedin-marathon.html" aria-current="page">LinkedIn Marathon</a><a href="personal-branding-cohort.html">Personal Branding Cohort</a><a href="programmes.html">All programmes</a></details>
       <a href="reputation-tribe.html">Reputation Tribe</a>
       <a href="about.html">About</a>
     </nav>
@@ -525,7 +469,7 @@ h1,h2,h3{letter-spacing:-.03em}
         <h1 class="hv-h hv-h--pass" style="margin-top:12px"><span>Thirty days to become visible</span><span>to <mark>the people who matter.</mark></span></h1>
         <p class="hv-sub">Your positioning, your profile, your content and your network, built live over six Saturdays, with assignments and somebody checking in.</p>
         <div class="hv-btns"><a class="btn btn--accent" href="#apply">Join LinkedIn Marathon</a><a class="btn btn--ghost" href="#happens">See the schedule</a></div>
-        <p class="hv-gate"><span class="hv-gate-pct">10% off</span><span><strong>Group discount:</strong> join with 2 or more friends and get an extra 10% off.</span></p>
+        <p class="hv-gate"><span class="hv-gate-pct">10% off</span><span><strong>Group discount:</strong> join with a friend and get an extra 10% off. Groups of 2 or more.</span></p>
       </div>
       <div class="pass-wrap">
         <div class="pass-back" aria-hidden="true"></div>
@@ -550,43 +494,24 @@ h1,h2,h3{letter-spacing:-.03em}
   <div class="wrap">
     <div class="eyebrow">What actually happens</div>
     <h2 class="h2" id="happens-h">Six Saturdays, one topic each.</h2>
-    <div class="cal">
-      <div class="cal-bar"><span class="cal-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Marathon calendar · January 2027</b><span class="cal-meta"><span class="cal-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Every Saturday · 8–10 PM IST · Online</span></span></div>
-      <div class="cal-cols"><div class="cal-col"><div class="cal-h"><b>Weeks 1–3</b><span>Get clear, get seen</span></div><ul><li><time>Sat 2</time><span>Personal branding and positioning</span><em>Session 1</em></li><li><time>Sat 9</time><span>LinkedIn profile transformation</span><em>Session 2</em></li><li><time>Sat 16</time><span>Authentic content creation</span><em>Session 3</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>Weeks 4–6</b><span>Create and connect</span></div><ul><li><time>Sat 23</time><span>Post creation workshop</span><em>Session 4</em></li><li><time>Sat 30</time><span>Meaningful networking through comments and DMs</span><em>Session 5</em></li><li class="end"><time>[Date]</time><span>Concluding session</span><em>Session 6</em></li></ul></div><div class="cal-col"><div class="cal-h"><b>Afterwards</b><span>Still with you</span></div><ul><li class="sp"><time>30 days</time><span>Post-Marathon support</span><em>On WhatsApp, after the last session</em></li></ul><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><b>Two hours every session</b><span>Live and interactive, with time to <strong>work on your own profile</strong>.</span></div></div><div class="cal-recbox"><span class="cal-recico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><b>Admissions close 9 January</b><span>The day of the second session.</span></div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW TO JOIN -->
-<section class="band how-short" id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="eyebrow">How to join</div>
-    <h2 class="h2" id="how-h">Three simple steps to join the Marathon.</h2>
-    <div class="ap-grid">
-      <article class="ap-card">
-        <div class="ap-body">
-          <span class="ap-n">01</span>
-          <h3>Register</h3>
-          <p>Book your seat. Early bird ₹2,500 till 21 December.</p>
-          <a class="btn btn--accent st-btn" href="#apply">Register now</a>
-        </div>
-      </article>
-      <article class="ap-card">
-        <div class="ap-body">
-          <span class="ap-n">02</span>
-          <h3>Meet your manager</h3>
-          <p>Your accountability manager, before the first session.</p>
-          <span class="ap-when">Before 2 January</span>
-        </div>
-      </article>
-      <article class="ap-card">
-        <div class="ap-body">
-          <span class="ap-n">03</span>
-          <h3>Show up on Saturday</h3>
-          <p>Six live sessions, 8–10 PM IST, online.</p>
-          <span class="ap-when">From 2 January</span>
-        </div>
-      </article>
+    <div class="cur">
+      <aside class="cur-card">
+        <span class="cur-tag">January 2027 · Online</span>
+        <ul>
+          <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><b>Every Saturday</b><span>8–10 PM IST, from 2 January</span></div></li>
+          <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><b>6 live sessions, 2 hours each</b><span>With time to work on your own profile</span></div></li>
+          <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>30 days of support</b><span>After the last session</span></div></li>
+        </ul>
+        <a class="btn btn--accent" href="#apply">Register now</a>
+      </aside>
+      <div class="mods">
+      <details class="mod" open><summary><span class="mod-n">01</span><span class="mod-t"><small>Session 1 · Sat 2 Jan</small><b>Clarity and positioning</b></span><span class="mod-ic" aria-hidden="true"></span></summary><ul class="mod-body"><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Discover what you want to be known for.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Identify your strengths, experiences, interests and unique perspective.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Define the direction you want to grow in.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Learn to communicate your value with clarity.</li></ul></details>
+      <details class="mod"><summary><span class="mod-n">02</span><span class="mod-t"><small>Session 2 · Sat 9 Jan</small><b>LinkedIn profile transformation</b></span><span class="mod-ic" aria-hidden="true"></span></summary><ul class="mod-body"><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Improve your profile photo and banner.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Write a meaningful LinkedIn headline.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Strengthen your About section.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Position your profile as a professional credibility asset.</li></ul></details>
+      <details class="mod"><summary><span class="mod-n">03</span><span class="mod-t"><small>Session 3 · Sat 16 Jan</small><b>Authentic content creation</b></span><span class="mod-ic" aria-hidden="true"></span></summary><ul class="mod-body"><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Identify your content pillars.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Find meaningful topics to write about.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Draw on your experiences, stories, lessons and opinions.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Create content that sounds like you, not generic AI content.</li></ul></details>
+      <details class="mod"><summary><span class="mod-n">04</span><span class="mod-t"><small>Session 4 · Sat 23 Jan</small><b>Post creation workshop</b></span><span class="mod-ic" aria-hidden="true"></span></summary><ul class="mod-body"><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Turn your content pillars into real posts.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Write about your own stories, lessons and opinions.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Get feedback from the community as you go.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Start building a content habit you can keep.</li></ul></details>
+      <details class="mod"><summary><span class="mod-n">05</span><span class="mod-t"><small>Session 5 · Sat 30 Jan</small><b>Meaningful networking through comments and DMs</b></span><span class="mod-ic" aria-hidden="true"></span></summary><ul class="mod-body"><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Identify the right people to connect with.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Build relationships beyond sending connection requests.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Engage with relevant professionals, founders, mentors and peers.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Start genuine professional conversations.</li></ul></details>
+      <details class="mod"><summary><span class="mod-n">06</span><span class="mod-t"><small>Session 6 · Date to be announced</small><b>Concluding session: consistency and long-term growth</b></span><span class="mod-ic" aria-hidden="true"></span></summary><ul class="mod-body"><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Overcome the fear of posting.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Build confidence in sharing your ideas.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Learn from feedback and community interaction.</li><li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span>Set up a practical system for showing up consistently.</li></ul></details>
+      </div>
     </div>
   </div>
 </section>
@@ -678,18 +603,19 @@ h1,h2,h3{letter-spacing:-.03em}
     <h2 class="h2" id="finish-h">What you finish with</h2>
     <div class="finish">
       <div class="ticket">
-        <div class="top"><span>Your brand and profile</span></div>
+        <div class="top"><span>Your direction and profile</span></div>
         <ul>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A clear personal brand direction.</b><span class="s">What you want to be known for, built from your strengths, experience and point of view.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A clear direction.</b><span class="s">What you want to be known for, built from your strengths, experience and point of view.</span></div></li>
           <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A profile that works as a credibility asset.</b><span class="s">Photo, banner, headline and About section, rewritten around your value.</span></div></li>
           <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>Your content pillars, and posts that sound like you.</b><span class="s">Topics from your own stories, lessons and opinions, not generic AI content.</span></div></li>
         </ul>
       </div>
       <div class="ticket">
-        <div class="top"><span>Your voice and network</span></div>
+        <div class="top"><span>Your voice, network and support</span></div>
         <ul>
           <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>Real conversations with the right people.</b><span class="s">A way to comment and DM that builds relationships, not just connection counts.</span></div></li>
           <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A habit of showing up.</b><span class="s">Past the fear of posting, with a simple system and a roadmap for what comes next.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>An accountability partner.</b><span class="s">Someone who checks in and keeps you showing up, week after week.</span></div></li>
         </ul>
       </div>
     </div>
@@ -703,31 +629,36 @@ h1,h2,h3{letter-spacing:-.03em}
       <div class="eyebrow">Join the Marathon</div>
       <h2 class="big" id="apply-h">Start building your presence <span>on Saturday 2 January.</span></h2>
     </div>
-    <div>
+    <div class="ap-left">
       <div class="pe">
-        <span class="pe-tag">Early bird · 7 to 21 December</span>
-        <div class="pe-row"><b>₹2,500</b><s aria-label="Regular price ₹3,200">₹3,200</s></div>
-        <p>The price goes up to ₹3,200 from 22 December.</p>
-      </div>
+    <span class="pe-tag">Early bird · 7 to 21 December</span>
+    <div class="pe-row"><b>₹2,500</b><s aria-label="Regular price ₹3,200">₹3,200</s></div>
+    <p>The price goes up to ₹3,200 from 22 December.</p>
+  </div>
       <div class="gd">
         <span class="gd-pct">10%<small>off</small></span>
-        <div><span class="gd-tag">Group discount</span><b>Join together, save 10% more.</b><p>When 3 or more of you join together, you get an additional 10% off the fee.</p></div>
+        <div><span class="gd-tag">Group discount</span><b>Join with a friend, save 10% more.</b><p>When 2 or more of you join together, you get an additional 10% off the fee.</p></div>
       </div>
-      <ul>
+      <div class="opens-card">
+        <h3>Admissions close on 9 January 2027.</h3>
+        <p>Book your seat before admissions close. Questions: <a href="mailto:support@tsiproject.com">support@tsiproject.com</a>.</p>
+        <a class="btn btn--accent" href="https://konfhub.com/linkedin-marathon-december-edition" target="_blank" rel="noopener" style="margin-top:14px">Register now</a><!-- TODO: swap in the January registration link -->
+      </div>
+    </div>
+    <div>
+      <h3 class="inc-h">What’s included</h3>
+      <ul class="inc-list">
         <li><span><b>6 live interactive sessions</b>, Saturdays 8–10 PM IST, online.</span></li>
         <li><span><b>Practical assignments</b> and weekly challenges.</span></li>
         <li><span><b>Profile improvement exercises</b> and content creation guidance.</span></li>
         <li><span><b>Playbooks, templates</b> and useful resources.</span></li>
         <li><span><b>Community interaction</b> and peer learning.</span></li>
         <li><span><b>A dedicated accountability manager</b>, plus implementation support.</span></li>
-        <li><span><b>30 days of post-Marathon support</b> on WhatsApp.</span></li>
+        <li><span><b>30 days of post-Marathon support</b>.</span></li>
       </ul>
-    </div>
-    <div class="apply-side">
-      <div class="opens-card">
-        <h3>Admissions close on 9 January 2027.</h3>
-        <p>Book your seat before admissions close. Questions: <a href="mailto:support@tsiproject.com">support@tsiproject.com</a>.</p>
-        <a class="btn btn--accent" href="https://konfhub.com/linkedin-marathon-december-edition" target="_blank" rel="noopener" style="margin-top:14px">Register now</a><!-- TODO: swap in the January registration link -->
+      <div class="bonus">
+        <span class="bonus-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11M12 9c-1.5-3.5-6-4.5-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4.5 6-1.5S14 9 12 9z"/></svg></span>
+        <div><span class="bonus-tag">Bonus</span><b>Your Marathon fee counts towards the Personal Branding Cohort.</b><p>If you go on to join the Personal Branding Cohort, the amount you paid for the Marathon is credited against the Cohort fee.</p></div>
       </div>
     </div>
   </div>
@@ -742,11 +673,11 @@ h1,h2,h3{letter-spacing:-.03em}
     </div>
     <div class="faq">
       <details open><summary>How much time does this take every week?</summary><p>Two hours live on Saturday evening, plus your assignments and weekly challenge during the week.</p></details>
-      <details><summary>When do admissions close?</summary><p>On 9 January 2027, the day of the second session. The early bird price of ₹2,500 runs from 7 to 21 December. After that it’s ₹3,200.</p></details>
-      <details><summary>Is there a group discount?</summary><p>Yes. If three or more of you join together, you get an additional 10% off.</p></details>
+      <details><summary>When do admissions close?</summary><p>On 9 January 2027. The early bird price of ₹2,500 runs from 7 to 21 December. After that it’s ₹3,200.</p></details>
+      <details><summary>Is there a group discount?</summary><p>Yes. If two or more of you join together, you get an additional 10% off.</p></details>
       <details><summary>Do I have to leave my job?</summary><p>No. Sessions are on Saturday evenings, built around a full-time job.</p></details>
-      <details><summary>How is this different from the Personal Branding Cohort?</summary><p>The Marathon is six Saturdays focused on LinkedIn: your positioning, profile, content and networking. The Personal Branding Cohort starts 6 February and goes wider over eight weeks, with pods, monthly 1-on-1s and an interview to get in.</p></details>
-      <details><summary>What happens after the six sessions?</summary><p>You get 30 days of post-Marathon support on WhatsApp, and a roadmap for continuing on your own.</p></details>
+      <details><summary>How is this different from the Personal Branding Cohort?</summary><p>The Marathon is six Saturdays focused on LinkedIn: your positioning, profile, content and networking. The Personal Branding Cohort starts 6 February and goes wider over eight weeks, with pods, monthly 1-on-1s and an interview to get in. If you join the Cohort after the Marathon, your Marathon fee is credited against the Cohort fee.</p></details>
+      <details><summary>What happens after the six sessions?</summary><p>You get 30 days of post-Marathon support, and a roadmap for continuing on your own.</p></details>
     </div>
   </div>
 </section>
@@ -773,7 +704,7 @@ h1,h2,h3{letter-spacing:-.03em}
       </div>
       <div>
         <h4>Programmes</h4>
-        <ul><li><a href="linkedin-marathon.html">LinkedIn Marathon</a></li><li><a href="https://app.tsiproject.com/">Mini Marathon</a></li><li><a href="personal-branding-cohort.html">Personal Branding Cohort</a></li><li><a href="programmes.html#all">Micro-Entrepreneurship Cohort</a></li><li><a href="reputation-tribe.html">Reputation Tribe</a></li></ul>
+        <ul><li><a href="https://app.tsiproject.com/">Mini Marathon</a></li><li><a href="linkedin-marathon.html">LinkedIn Marathon</a></li><li><a href="personal-branding-cohort.html">Personal Branding Cohort</a></li><li><a href="programmes.html#all">Micro-Entrepreneurship Cohort</a></li><li><a href="reputation-tribe.html">Reputation Tribe</a></li></ul>
       </div>
       <div>
         <h4>Read</h4>
