@@ -261,7 +261,8 @@ h1,h2,h3{letter-spacing:-.03em}
 .ap-card:hover{transform:translateY(-3px);border-color:#C7D6EA}
 .ap-body{padding:22px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .ap-n{font-family:var(--display);font-size:13px;font-weight:800;color:var(--accent);background:#E8F0FA;border-radius:8px;padding:3px 8px}
-.ap-body h3{font-size:21px;margin:12px 0 0}
+.ap-top{display:flex;align-items:center;gap:10px}
+.ap-body h3{font-size:21px;margin:0}
 .ap-body p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
 .ap-body > :last-child{margin-top:16px}
 .ap-when{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);background:var(--paper-2);border-radius:99px;padding:6px 12px}
@@ -643,24 +644,21 @@ h1,h2,h3{letter-spacing:-.03em}
     <div class="ap-grid">
       <article class="ap-card">
         <div class="ap-body">
-          <span class="ap-n">01</span>
-          <h3>Apply</h3>
+          <div class="ap-top"><span class="ap-n">01</span><h3>Apply</h3></div>
           <p>A ten-minute form. No payment.</p>
           <a class="btn btn--accent st-btn" href="#apply">Apply now</a>
         </div>
       </article>
       <article class="ap-card">
         <div class="ap-body">
-          <span class="ap-n">02</span>
-          <h3>A conversation</h3>
+          <div class="ap-top"><span class="ap-n">02</span><h3>A conversation</h3></div>
           <p>Twenty minutes, to check you’ll turn up.</p>
           <span class="ap-when">Within a week</span>
         </div>
       </article>
       <article class="ap-card">
         <div class="ap-body">
-          <span class="ap-n">03</span>
-          <h3>Your seat, and your pod</h3>
+          <div class="ap-top"><span class="ap-n">03</span><h3>Your seat, and your pod</h3></div>
           <p>Pay, join your pod, meet your manager.</p>
           <span class="ap-when">Before 6 February</span>
         </div>
