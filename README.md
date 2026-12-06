@@ -81,7 +81,6 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 |---|---|---|
 | All pages | Footer: Contact, Terms, Privacy, Refunds | Real pages or URLs |
 | Home | "AtliQ Technologies" | AtliQ website URL |
-| Home | Member quotes marquee: Vishnu Ram, Shashi Kumar, Bulbul (LinkedIn icon) | LinkedIn URL, plus real photo (initials placeholder now), role (`[Role]`) and country (marked `TODO` in the HTML) |
 | Personal Branding Cohort | "Take the Reputation Test" | Reputation Test link (marked `TODO` in the HTML) |
 
 On the Programmes page, the LinkedIn Marathon, Two-day workshop, Retreat and Micro-Entrepreneurship Cohort cards show "Coming soon" (`.go--soon`) instead of a link. Swap in a real link when each page is ready.
