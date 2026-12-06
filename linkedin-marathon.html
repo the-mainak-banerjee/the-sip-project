@@ -264,12 +264,20 @@ h1,h2,h3{letter-spacing:-.03em}
 .ap-left .pe,.ap-left .gd{margin-top:0}
 .inc-h{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-top:28px}
 .apply .inc-list{margin-top:18px;gap:14px}
-.bonus{margin-top:28px;display:flex;gap:16px;align-items:flex-start;border:1px solid var(--lime);background:rgba(255,225,27,.07);border-radius:16px;padding:20px}
-.bonus-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--lime);display:flex;align-items:center;justify-content:center}
+.bonus{margin-top:28px;border-radius:20px;padding:1.5px;background:linear-gradient(135deg,#FFE11B 0%,#9C7A12 45%,#FFE11B 100%)}
+.bonus-in{border-radius:18.5px;padding:22px 22px 8px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,225,27,.14),transparent 55%),#161510}
+.bonus-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bonus-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:linear-gradient(135deg,#FFE11B,#F2C200);border-radius:99px;padding:5px 11px}
+.bonus-tag svg{width:12px;height:12px;fill:var(--ink)}
+.bonus-head small{font-size:12px;font-weight:600;color:#C9B66A}
+.bonus-list{list-style:none;margin:6px 0 0;padding:0}
+.apply .bonus-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(255,225,27,.16)}
+.apply .bonus-list li:first-child{border-top:0}
+.apply .bonus-list li::before{content:none}
+.bonus-ic{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#FFE11B,#E0B400);display:flex;align-items:center;justify-content:center}
 .bonus-ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bonus-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
-.bonus b{display:block;font-family:var(--display);font-size:18px;line-height:1.3;color:var(--white);margin-top:4px}
-.bonus p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--night-muted)}
+.bonus b{display:block;font-family:var(--display);font-size:17px;line-height:1.3;color:var(--white)}
+.bonus p{margin:5px 0 0;font-size:14px;line-height:1.55;color:var(--night-muted)}
 .finish{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
 @media (max-width:760px){.finish{grid-template-columns:1fr;gap:24px}}
 
@@ -654,12 +662,17 @@ h1,h2,h3{letter-spacing:-.03em}
         <li><span><b>Profile improvement exercises</b> and content creation guidance.</span></li>
         <li><span><b>Playbooks, templates</b> and useful resources.</span></li>
         <li><span><b>Community interaction</b> and peer learning.</span></li>
-        <li><span><b>A dedicated accountability manager</b>, plus implementation support.</span></li>
+        <li><span><b>Implementation support</b> between sessions.</span></li>
         <li><span><b>Support throughout</b>, plus 30 days of extra support after the last session.</span></li>
       </ul>
       <div class="bonus">
-        <span class="bonus-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11M12 9c-1.5-3.5-6-4.5-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4.5 6-1.5S14 9 12 9z"/></svg></span>
-        <div><span class="bonus-tag">Bonus</span><b>Your Marathon fee counts towards the Personal Branding Cohort.</b><p>If you go on to join the Personal Branding Cohort, the amount you paid for the Marathon is credited against the Cohort fee.</p></div>
+        <div class="bonus-in">
+          <div class="bonus-head"><span class="bonus-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Bonuses</span><small>Included with your seat</small></div>
+          <ul class="bonus-list">
+            <li><span class="bonus-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/><path d="M16.5 3.5l1.5 1.5 3-3"/></svg></span><div><b>A dedicated accountability manager</b><p>One person who knows your goals, checks in every week, and notices when you go quiet.</p></div></li>
+            <li><span class="bonus-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11M12 9c-1.5-3.5-6-4.5-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4.5 6-1.5S14 9 12 9z"/></svg></span><div><b>Your fee counts towards our premium Personal Branding Cohort</b><p>Go on to join the Personal Branding Cohort, and the amount you paid for the Marathon is credited against its fee.</p></div></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
