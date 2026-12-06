@@ -363,12 +363,10 @@ h1,h2,h3{letter-spacing:-.03em}
 .hv-h mark::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.26em;background:var(--lime);z-index:-1}
 .hv-sub{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:34em}
 .hv-name{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:18px}
-.hv-opens{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted)}
-.hv-opens svg{color:var(--accent);flex:none}
-.hv-opens strong{color:var(--ink)}
+
 .hv-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hv-gate{margin-top:18px;font-size:14.5px;color:var(--ink);display:inline-flex;align-items:center;gap:10px;background:rgba(255,225,27,.28);border:1px solid var(--ink);border-radius:12px;padding:8px 14px 8px 8px}
-.hv-gate-pct{flex:none;background:var(--ink);color:var(--lime);font-weight:800;font-size:12.5px;letter-spacing:.04em;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.hv-gate{margin-top:16px;font-size:13.5px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:8px;background:rgba(255,225,27,.28);border:1px solid rgba(17,17,17,.25);border-radius:99px;padding:4px 12px 4px 4px}
+.hv-gate-pct{flex:none;background:var(--ink);color:var(--lime);font-weight:800;font-size:11.5px;letter-spacing:.04em;border-radius:99px;padding:3px 9px;white-space:nowrap}
 .hv-gate strong{color:var(--ink)}
 .hv-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 @media (max-width:900px){.hv-grid{grid-template-columns:1fr;gap:40px}}
@@ -464,12 +462,11 @@ h1,h2,h3{letter-spacing:-.03em}
   <div class="wrap">
     <div class="hv-grid">
       <div>
-        <p class="hv-opens"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Starts <strong>Saturday 2 January 2027</strong>. Admissions close 9 January.</span></p>
         <div class="hv-name">LinkedIn Marathon</div>
         <h1 class="hv-h hv-h--pass" style="margin-top:12px"><span>Thirty days to become visible</span><span>to <mark>the people who matter.</mark></span></h1>
         <p class="hv-sub">Your positioning, your profile, your content and your network, built live over six Saturdays, with assignments and somebody checking in.</p>
         <div class="hv-btns"><a class="btn btn--accent" href="#apply">Join LinkedIn Marathon</a><a class="btn btn--ghost" href="#happens">See the schedule</a></div>
-        <p class="hv-gate"><span class="hv-gate-pct">10% off</span><span><strong>Group discount:</strong> join with a friend and get an extra 10% off. Groups of 2 or more.</span></p>
+        <p class="hv-gate"><span class="hv-gate-pct">10% off</span><span>Groups of 2 or more get an extra 10% off.</span></p>
       </div>
       <div class="pass-wrap">
         <div class="pass-back" aria-hidden="true"></div>
@@ -480,7 +477,7 @@ h1,h2,h3{letter-spacing:-.03em}
             <div><span>Sessions</span><b>6 live sessions, 2 hours each</b></div>
             <div><span>Fee</span><b>₹2,500 till 21 Dec, then ₹3,200</b></div>
             <div><span>Admissions</span><b>Close 9 January</b></div>
-            <div><span>Support</span><b>30 days after the Marathon</b></div>
+            <div><span>Support</span><b>Throughout, plus 30 extra days</b></div>
           </div>
         </div>
       </div>
@@ -500,7 +497,7 @@ h1,h2,h3{letter-spacing:-.03em}
         <ul>
           <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><b>Every Saturday</b><span>8–10 PM IST, from 2 January</span></div></li>
           <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><b>6 live sessions, 2 hours each</b><span>With time to work on your own profile</span></div></li>
-          <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>30 days of support</b><span>After the last session</span></div></li>
+          <li><span class="cur-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>Support, plus 30 extra days</b><span>Through the Marathon and 30 days after</span></div></li>
         </ul>
         <a class="btn btn--accent" href="#apply">Register now</a>
       </aside>
@@ -615,7 +612,7 @@ h1,h2,h3{letter-spacing:-.03em}
         <ul>
           <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>Real conversations with the right people.</b><span class="s">A way to comment and DM that builds relationships, not just connection counts.</span></div></li>
           <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A habit of showing up.</b><span class="s">Past the fear of posting, with a simple system and a roadmap for what comes next.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>An accountability partner.</b><span class="s">Someone who checks in and keeps you showing up, week after week.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A community to grow with.</b><span class="s">People on the same path to learn from, share with and keep showing up alongside.</span></div></li>
         </ul>
       </div>
     </div>
@@ -654,7 +651,7 @@ h1,h2,h3{letter-spacing:-.03em}
         <li><span><b>Playbooks, templates</b> and useful resources.</span></li>
         <li><span><b>Community interaction</b> and peer learning.</span></li>
         <li><span><b>A dedicated accountability manager</b>, plus implementation support.</span></li>
-        <li><span><b>30 days of post-Marathon support</b>.</span></li>
+        <li><span><b>Support throughout</b>, plus 30 days of extra support after the last session.</span></li>
       </ul>
       <div class="bonus">
         <span class="bonus-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19M12 9v11M12 9c-1.5-3.5-6-4.5-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4.5 6-1.5S14 9 12 9z"/></svg></span>
@@ -677,7 +674,7 @@ h1,h2,h3{letter-spacing:-.03em}
       <details><summary>Is there a group discount?</summary><p>Yes. If two or more of you join together, you get an additional 10% off.</p></details>
       <details><summary>Do I have to leave my job?</summary><p>No. Sessions are on Saturday evenings, built around a full-time job.</p></details>
       <details><summary>How is this different from the Personal Branding Cohort?</summary><p>The Marathon is six Saturdays focused on LinkedIn: your positioning, profile, content and networking. The Personal Branding Cohort starts 6 February and goes wider over eight weeks, with pods, monthly 1-on-1s and an interview to get in. If you join the Cohort after the Marathon, your Marathon fee is credited against the Cohort fee.</p></details>
-      <details><summary>What happens after the six sessions?</summary><p>You get 30 days of post-Marathon support, and a roadmap for continuing on your own.</p></details>
+      <details><summary>What happens after the six sessions?</summary><p>You keep getting support for 30 extra days, and a roadmap for continuing on your own.</p></details>
     </div>
   </div>
 </section>
