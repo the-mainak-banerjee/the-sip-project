@@ -43,6 +43,7 @@ Only the assets these pages use are included. Put them in `public/assets/` in Ne
   - Home: programme slider, results section, voices marquee
   - Programmes: the "Where should I start?" picker (`#choose`) and the filter tabs on the programme cards
   - Personal Branding Cohort: FAQ accordions
+  - LinkedIn Marathon: session accordions (`#happens`, native `<details>`) and FAQ accordions
   - Reputation Tribe: the city map form
 
 ## Design rules (please keep these)
@@ -84,7 +85,7 @@ When a real video is added, remove the "Video placeholder" label (`.rt-ph` / `.l
 | Home | "AtliQ Technologies" | AtliQ website URL |
 | Personal Branding Cohort, LinkedIn Marathon | "Take the Reputation Test" | Reputation Test link (marked `TODO` in the HTML) |
 | LinkedIn Marathon | "Register now" (`#apply`) | Registration link for the January edition (it points to the December edition on KonfHub now, marked `TODO`) |
-| LinkedIn Marathon | Calendar (`#happens`), Session 6 | Date of the concluding session (shows `[Date]`) |
+| LinkedIn Marathon | Sessions (`#happens`), Session 6 | Date of the concluding session (shows "Date to be announced") |
 
 On the Programmes page, the Two-day workshop, Retreat and Micro-Entrepreneurship Cohort cards show "Coming soon" (`.go--soon`) instead of a link. Swap in a real link when each page is ready.
 
