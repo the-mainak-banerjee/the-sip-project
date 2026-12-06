@@ -65,7 +65,6 @@ All video tiles are design placeholders right now. Each one shows a play button,
 
 | Page | Section | Video | Length |
 |---|---|---|---|
-| Home | Level 1 section (`#level-1`, `a.video`) | Bhawin's intro video ("90 second video from Bhawin") | ~1:30 |
 | Home | Results (`#results`, `.rt--video`) | Mohammed's story | 1:24 |
 | Home | Results (`#results`, `.rt--video`) | Rohith's story | 1:05 |
 | Home | Results (`#results`, `.rt--video`) | Saranya's story | 1:38 |
