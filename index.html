@@ -277,6 +277,11 @@ h1,h2,h3{letter-spacing:-.03em}
 .slide.is-active{opacity:1;transform:none;box-shadow:0 30px 60px -32px rgba(10,40,90,.45)}
 .sl-media{aspect-ratio:2/1;background:var(--paper-2);overflow:hidden}
 .sl-media img{display:block;width:100%;height:100%;object-fit:cover}
+.sl-media{position:relative}
+.sl-live{position:absolute;top:clamp(10px,2.4vw,20px);right:clamp(10px,2.4vw,20px);display:inline-flex;align-items:center;gap:7px;font-size:clamp(11px,1.3vw,13px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--white);background:var(--ink);border-radius:99px;padding:6px 12px 6px 10px}
+.sl-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ECC71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:slLive 1.8s ease-out infinite}
+@keyframes slLive{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}100%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
+@media (prefers-reduced-motion:reduce){.sl-live::before{animation:none}}
 
 .sl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-top:1px solid var(--rule)}
 .sl-bar b{display:block;font-family:var(--display);font-size:17px}
@@ -592,7 +597,7 @@ h1,h2,h3{letter-spacing:-.03em}
     <div class="sl-viewport">
       <div class="sl-track">
         <article class="slide" aria-roledescription="slide" aria-label="1 of 4: LinkedIn Mini Marathon">
-          <div class="sl-media"><img src="assets/slides/mini-marathon.jpg" alt="LinkedIn Mini Marathon: 6 live sessions, 5 to 26 December, 8 PM IST on Zoom, hosted by Bhawin Patel"></div>
+          <div class="sl-media"><span class="sl-live">Ongoing</span><img src="assets/slides/mini-marathon.jpg" alt="LinkedIn Mini Marathon: 6 live sessions, 5 to 26 December, 8 PM IST on Zoom, hosted by Bhawin Patel"></div>
           <div class="sl-bar"><div><b>LinkedIn Mini Marathon</b><span>December · 4 sessions free</span></div><a class="btn btn--accent" href="https://app.tsiproject.com/e/mini-marathon-for-linkedin">See the sessions</a></div>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="2 of 4: LinkedIn Marathon">
