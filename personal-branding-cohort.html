@@ -80,6 +80,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .ticket .ck{width:24px;height:24px;background:var(--lime);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .ticket b{display:block;font-size:17px;font-weight:800}
 .ticket span.s{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.5}
+.finish{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
+@media (max-width:760px){.finish{grid-template-columns:1fr;gap:24px}}
 
 /* APPLY */
 .apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
@@ -98,10 +100,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .opens-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .opens-card p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:10px}
 .opens-card a{color:var(--ink)}
-.apply-side .ticket ul{margin:0;display:block;padding:8px 22px 14px}
-.apply-side .ticket li{font-size:inherit;color:inherit;display:grid;gap:12px}
-.apply-side .ticket li::before{content:none}
-.apply-side .ticket li b{color:var(--ink)}
 .apply li::before{content:"";width:8px;height:8px;background:var(--lime);margin-top:7px;flex:none}
 @media (max-width:900px){.apply{grid-template-columns:1fr;gap:32px}}
 
@@ -720,8 +718,35 @@ h1,h2,h3{letter-spacing:-.03em}
   </div>
 </section>
 
+<!-- WHAT YOU FINISH WITH -->
+<section class="band" id="finish" aria-labelledby="finish-h">
+  <div class="wrap">
+    <div class="eyebrow">After eight weeks</div>
+    <h2 class="h2" id="finish-h">What you finish with</h2>
+    <div class="finish">
+      <div class="ticket">
+        <div class="top"><span>Your profile and content</span></div>
+        <ul>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A LinkedIn profile that works like a brand, not a resume.</b><span class="s">Rewritten headline, about section and featured area, positioned around the one thing you want to be known for.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>The skill of content marketing and storytelling.</b><span class="s">You learn to turn your experience into stories people stop scrolling for, and to market yourself through content without ever sounding like an ad. The one skill that keeps paying you long after the cohort ends.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A content system you can run forever.</b><span class="s">Your own bank of hooks, formats and a weekly rhythm. You never sit staring at a blank screen again.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A second channel started.</b><span class="s">A newsletter or long-form articles, so your reputation is not renting space on one platform.</span></div></li>
+        </ul>
+      </div>
+      <div class="ticket">
+        <div class="top"><span>Your network and people</span></div>
+        <ul>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A warm outreach system.</b><span class="s">A repeatable, non-cringe way to start conversations with the people who matter, so you are not only waiting for inbound people to show up.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>An art of networking through comments, DMs and posting.</b><span class="s">A psychology-driven system for networking where people will not just remember your name, they remember how you engage super meaningfully with them.</span></div></li>
+          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A group of people building alongside you.</b><span class="s">You finish with a small circle who started where you did and kept going, not a cohort you forget. The people you lean on when the job hunt gets lonely.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PEOPLE -->
-<section class="band" id="room" aria-labelledby="room-h">
+<section class="band band--alt" id="room" aria-labelledby="room-h">
   <div class="wrap">
     <div class="eyebrow">Who is in the room</div>
     <h2 class="h2" id="room-h">Meet the team behind your cohort.</h2>
@@ -776,18 +801,6 @@ h1,h2,h3{letter-spacing:-.03em}
       <div class="opens-card">
         <h3>Applications open on 7 December 2026.</h3>
         <p>The application form opens here soon. Questions until then: <a href="mailto:support@tsiproject.com">support@tsiproject.com</a>.</p>
-      </div>
-      <div class="ticket">
-        <div class="top"><span>What you finish with</span></div>
-        <ul>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A LinkedIn profile that works like a brand, not a resume.</b><span class="s">Rewritten headline, about section and featured area, positioned around the one thing you want to be known for.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>The skill of content marketing and storytelling.</b><span class="s">You learn to turn your experience into stories people stop scrolling for, and to market yourself through content without ever sounding like an ad. The one skill that keeps paying you long after the cohort ends.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A content system you can run forever.</b><span class="s">Your own bank of hooks, formats and a weekly rhythm. You never sit staring at a blank screen again.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A second channel started.</b><span class="s">A newsletter or long-form articles, so your reputation is not renting space on one platform.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A warm outreach system.</b><span class="s">A repeatable, non-cringe way to start conversations with the people who matter, so you are not only waiting for inbound people to show up.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>A group of people building alongside you.</b><span class="s">You finish with a small circle who started where you did and kept going, not a cohort you forget. The people you lean on when the job hunt gets lonely.</span></div></li>
-          <li><span class="ck"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#111111" stroke-width="2"/></svg></span><div><b>An art of networking through comments, DMs and posting.</b><span class="s">A psychology-driven system for networking where people will not just remember your name, they remember how you engage super meaningfully with them.</span></div></li>
-        </ul>
       </div>
     </div>
   </div>
