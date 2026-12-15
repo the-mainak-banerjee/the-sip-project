@@ -883,13 +883,19 @@ n.addEventListener('focusout',function(e){if(!n.contains(e.relatedTarget))set(fa
 let on=true;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>on=false,{once:true,passive:true}));
 const go=()=>on&&t.scrollIntoView({behavior:'instant'});
 addEventListener('load',()=>[0,300,900,1800,3000].forEach(ms=>setTimeout(go,ms)))})();
-/* October results: arrows move the slider one card at a time */
-(()=>{const l=document.querySelector('.rs-list'),b=document.querySelectorAll('.rs-nav button'),c=[...l.children];let goal=null,t;
+/* October results: moves one card every 3.5s and loops; stops on hover, focus or touch. Arrows move one card at a time */
+(()=>{const l=document.querySelector('.rs-list'),nav=document.querySelector('.rs-nav'),b=nav.querySelectorAll('button'),c=[...l.children];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let goal=null,t,hover=false,seen=false,touched=0;
 const step=()=>c[1].offsetLeft-c[0].offsetLeft,at=()=>Math.round(l.scrollLeft/step()),last=()=>Math.ceil((l.scrollWidth-l.clientWidth)/step());
+const go=i=>{goal=Math.min(last(),Math.max(0,i));l.scrollTo({left:goal*step(),behavior:calm?'auto':'smooth'})};
 const upd=()=>{b[0].disabled=l.scrollLeft<8;b[1].disabled=l.scrollLeft>l.scrollWidth-l.clientWidth-8;l.classList.toggle('end',b[1].disabled);clearTimeout(t);t=setTimeout(()=>goal=null,200)};
-b.forEach(e=>e.addEventListener('click',()=>{goal=Math.min(last(),Math.max(0,(goal??at())+ +e.dataset.d));
-l.scrollTo({left:c[goal].offsetLeft-c[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
-l.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+b.forEach(e=>e.addEventListener('click',()=>go((goal??at())+ +e.dataset.d)));
+l.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+if(calm)return;
+[l,nav].forEach(e=>{e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse')hover=true});e.addEventListener('pointerleave',()=>hover=false);
+['touchstart','touchmove','touchend'].forEach(n=>e.addEventListener(n,()=>touched=Date.now(),{passive:true}))});
+new IntersectionObserver(x=>seen=x[0].isIntersecting,{threshold:.5}).observe(l);
+setInterval(()=>{if(hover||!seen||document.hidden||Date.now()-touched<6000||l.matches(':focus-visible')||nav.querySelector(':focus-visible'))return;go(b[1].disabled?0:at()+1)},3500)})();
 </script>
 </body>
 </html>
