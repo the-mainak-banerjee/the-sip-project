@@ -435,48 +435,43 @@ h1,h2,h3{letter-spacing:-.03em}
 /* marathon: 3 rows per calendar column */
 
 
-/* OCTOBER RESULTS */
+/* OCTOBER RESULTS: card slider */
 #results{scroll-margin-top:32px}
-.rs-tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;line-height:1.3;border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff}
-.rs-tag svg{width:11px;height:9px;flex:none;color:var(--lime)}
-.ra{display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:16px;margin-top:36px}
-.ra-c{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--rule);background:#fff;padding:24px}
-.ra-c::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(10,102,194,.12),transparent 70%)}
-.ra-c:hover::after{opacity:1}
-.ra-who{display:flex;align-items:center;gap:12px}
-.ra-who img{width:60px;height:60px;border-radius:50%;flex:none}
-.ra-who b{display:block;font-family:var(--display);font-size:16px;line-height:1.25}
-.ra-who span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-.ra-c h3{margin:22px 0 0;font-size:23px;line-height:1.15}
-.ra-path{list-style:none;margin:18px 0 0;padding:0;font-size:14px;font-weight:600}
-.ra-path li{position:relative;padding:0 0 12px 26px;line-height:1.4}
-.ra-path li:last-child{padding-bottom:0}
-.ra-path li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--accent);z-index:1}
-.ra-path li:last-child::before{background:var(--accent)}
-.ra-path li:not(:last-child)::after{content:"";position:absolute;left:8.5px;top:12px;bottom:-6px;width:2px;background:#C9DDF3}
-.ra-r{grid-column:3;grid-row:1/3;background:linear-gradient(165deg,#0A66C2,#073F78);border-color:transparent;color:#fff;display:flex;flex-direction:column}
-.ra-r .ra-who span{color:#CFE2F7}
-.ra-r .big10{font-family:var(--display);font-weight:800;font-size:92px;line-height:1;letter-spacing:-.05em;color:var(--lime);margin-top:26px}
-.ra-r h3{margin-top:6px;font-size:22px;color:#fff}
-.ra-r .q{margin:20px 0;font-size:15px;line-height:1.55;color:#E4EEF9}
-.ra-r .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
-
-.ra-m{grid-column:1/3;display:flex;align-items:center;gap:22px;background:var(--paper-2)}
-.ra-m .f{display:flex;flex:none}.ra-m .f img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px var(--paper-2)}.ra-m .f img+img{margin-left:-12px}
-.ra-m h3{margin:0;font-size:19px;line-height:1.3}.ra-m p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
-@media (max-width:900px){.ra{grid-template-columns:1fr 1fr}.ra-r{grid-column:1/3;grid-row:auto}.ra-r .tags{margin-top:0}}
-@media (max-width:640px){.ra{grid-template-columns:1fr;gap:12px;margin-top:26px}.ra-r,.ra-m{grid-column:auto}.ra-c{padding:20px}.ra-c h3{margin-top:14px;font-size:22px}.ra-path{margin-top:12px}.ra-r .big10{font-size:68px;margin-top:16px}.ra-r h3{margin-top:4px;font-size:19px}.ra-r .q{margin:14px 0}.ra-m{gap:14px}.ra-m .f img{width:46px;height:46px}.ra-m h3{margin:0;font-size:16px}}
-.ra-in{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-.ra-ic{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:var(--accent);color:#fff;flex:none}
-.ra-ic::after{content:"";position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid #fff}
-.ra-in h3{margin:14px 0 0;font-size:20px;line-height:1.25}
-.ra-q{margin:0;display:flex;gap:14px;align-items:flex-start}
-.ra-q img{width:52px;height:52px;border-radius:50%;flex:none}
-.ra-q blockquote{margin:0;font-size:15px;line-height:1.55}
-.ra-q figcaption{margin-top:8px;font-size:13px;color:var(--muted)}.ra-q figcaption b{color:var(--ink);margin-right:6px}
-@media (max-width:900px){.ra-in{grid-template-columns:1fr 1fr;gap:20px 24px}.ra-inh{grid-column:1/-1;display:flex;align-items:center;gap:14px}.ra-in h3{margin:0}}
-@media (max-width:640px){.ra-in{grid-template-columns:1fr;gap:18px}.ra-c.ra-in h3{margin:0;font-size:17px}.ra-q img{width:46px;height:46px}}
-@media (prefers-reduced-motion:reduce){.ra-c::after{transition:none}}
+.rs{padding-block:72px}
+.rs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.rs-head .eyebrow{margin-bottom:16px}
+.rs-nav{display:flex;gap:10px;flex:none;padding-bottom:4px}
+.rs-nav button{width:46px;height:46px;border:0;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.rs-nav button:hover{background:#F5D500}
+.rs-nav button:disabled{background:#DFE8F4;color:#7F90A8;cursor:default}
+.rs-nav button:focus-visible,.rs-list:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.rs-list{display:flex;gap:16px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+.rs-list::-webkit-scrollbar{display:none}
+@media (min-width:761px){.rs-list:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}}
+.rs-c{flex:0 0 342px;box-sizing:border-box;min-height:330px;scroll-snap-align:start;border-radius:24px;padding:24px;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--rule)}
+.rs-tag{align-self:flex-start;font-size:12.5px;font-weight:700;line-height:1.3;border-radius:99px;padding:5px 12px;background:var(--paper-2);color:var(--accent-dk)}
+.rs-c h3{margin:18px 0 0;font-size:25px;line-height:1.15}
+.rs-path{list-style:none;margin:16px 0 20px;padding:0;font-size:14px;font-weight:600}
+.rs-path li{position:relative;padding:0 0 12px 26px;line-height:1.4}
+.rs-path li:last-child{padding-bottom:0}
+.rs-path li::before{content:"";position:absolute;left:3px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--white);border:2px solid var(--accent);z-index:1}
+.rs-path li:last-child::before{background:var(--accent)}
+.rs-path li:not(:last-child)::after{content:"";position:absolute;left:8.5px;top:12px;bottom:-6px;width:2px;background:#C9DDF3}
+.rs-who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--rule)}
+.rs-f{display:flex;flex:none}
+.rs-f img{width:50px;height:50px;border-radius:50%}
+.rs-f img+img{margin-left:-14px}
+.rs-who b{display:block;font-family:var(--display);font-size:15.5px;line-height:1.25}
+.rs-who small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.rs-c--blue{background:radial-gradient(120% 90% at 100% 0%,#2C83DB 0%,#0A66C2 42%,#073F78 100%);border-color:transparent;color:#fff}
+.rs-c--blue h3{color:var(--lime)}
+.rs-c--blue .rs-tag{background:rgba(255,255,255,.16);color:#fff}
+.rs-c--blue .rs-who{border-color:rgba(255,255,255,.2)}
+.rs-c--blue .rs-who small{color:#CFE2F7}
+.rs-c--blue .rs-path li::before{background:#0A5CB0;border-color:#CFE2F7}
+.rs-c--blue .rs-path li:last-child::before{background:var(--lime);border-color:var(--lime)}
+.rs-c--blue .rs-path li::after{background:rgba(255,255,255,.35)}
+@media (max-width:760px){.rs{padding-block:56px}.rs-nav{display:none}.rs-head .h2{font-size:27px}.rs-list{margin:22px -20px 0 0;padding-right:20px;gap:12px}.rs-c{flex-basis:82%;min-height:300px;padding:20px}.rs-c h3{font-size:22px;margin-top:14px}.rs-path{margin:12px 0 16px}}
 </style>
 </head>
 <body>
@@ -675,15 +670,49 @@ h1,h2,h3{letter-spacing:-.03em}
 </section>
 
 <!-- OCTOBER RESULTS -->
-<section class="band" id="results" aria-labelledby="results-h">
+<section class="band rs" id="results" aria-labelledby="results-h">
   <div class="wrap">
-    <div class="eyebrow">October edition</div><h2 class="h2" id="results-h">They joined the Marathon in October.<br>Here’s where they are now.</h2>
-    <div class="ra">
-      <article class="ra-c"><div class="ra-who"><img src="assets/host-mainak.png" alt=""><div><b>Mainak Banerjee</b><span>Community Architect</span></div></div><h3>Got a job at AtliQ, and joined our core team.</h3><ul class="ra-path"><li>Quit his tech job without a plan</li><li>Joined the October Marathon</li><li>Now a Program Architect at AtliQ</li></ul></article>
-      <article class="ra-c"><div class="ra-who"><img src="assets/faces/mohammed.png" alt=""><div><b>Mohammed Basharul Khan</b><span>Community Champion</span></div></div><h3>Got a job, and joined our core team.</h3><ul class="ra-path"><li>Started on LinkedIn to build his brand</li><li>Joined the October Marathon</li><li>Now an accountability manager here</li></ul></article>
-      <article class="ra-c ra-r"><div class="ra-who"><img src="assets/faces/revathi.png" alt=""><div><b>Revathi</b><span>Data Analyst</span></div></div><div class="big10">10+</div><h3>LinkedIn profile audits completed.</h3><p class="q">“The Marathon made me consistent. Now my connections tell me they see me everywhere on LinkedIn, and it gave me the confidence to become a LinkedIn consultant.”</p><div class="tags"><span class="rs-tag"><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>LinkedIn consultant</span><span class="rs-tag"><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Core team</span></div></article>
-      <article class="ra-c ra-m"><div class="f"><img src="assets/faces/ganapati.png" alt=""><img src="assets/faces/harsh.png" alt=""></div><div><h3>Ganapati, Harsh and more members now do LinkedIn profile audits.</h3><p>They joined in October too, and now help others improve their profiles.</p></div></article>
-      <article class="ra-c ra-in"><div class="ra-inh"><span class="ra-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3.2A8 8 0 1 1 21 12z"/><path d="M9 10.5h8M9 14h5"/></svg></span><h3>Recruiters and hiring managers now message them.</h3></div><figure class="ra-q"><img src="assets/faces/saranya.png" alt=""><div><blockquote>“I gained 100+ new followers, and then two recruiters called me about Data Analyst roles.”</blockquote><figcaption><b>Saranya</b>IT Business Analyst</figcaption></div></figure><figure class="ra-q"><img src="assets/faces/rohith.png" alt=""><div><blockquote>“I finally knew what to post and how. Once I started sharing, LinkedIn brought me two job opportunities.”</blockquote><figcaption><b>Rohith</b>BI Analyst</figcaption></div></figure></article>
+    <div class="rs-head">
+      <div><div class="eyebrow">October edition</div><h2 class="h2" id="results-h">They joined the Marathon in October.<br>Here’s where they are now.</h2></div>
+      <div class="rs-nav"><button type="button" data-d="-1" aria-label="Previous results"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-d="1" aria-label="Next results"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rs-list" tabindex="0" role="group" aria-label="October results">
+      <article class="rs-c rs-c--blue">
+        <span class="rs-tag">New job + core team</span>
+        <h3>Got a job at AtliQ, and joined our core team.</h3>
+        <ul class="rs-path"><li>Quit his tech job without a plan</li><li>Joined the October Marathon</li><li>Now a Program Architect at AtliQ</li></ul>
+        <div class="rs-who"><span class="rs-f"><img src="assets/host-mainak.png" alt=""></span><span><b>Mainak Banerjee</b><small>Community Architect</small></span></div>
+      </article>
+      <article class="rs-c">
+        <span class="rs-tag">New job + core team</span>
+        <h3>Got a job, and joined our core team.</h3>
+        <ul class="rs-path"><li>Started on LinkedIn to build his brand</li><li>Joined the October Marathon</li><li>Now an accountability manager here</li></ul>
+        <div class="rs-who"><span class="rs-f"><img src="assets/faces/mohammed.png" alt=""></span><span><b>Mohammed Basharul Khan</b><small>Community Champion</small></span></div>
+      </article>
+      <article class="rs-c">
+        <span class="rs-tag">Consultant + core team</span>
+        <h3>10+ LinkedIn profile audits completed.</h3>
+        <ul class="rs-path"><li>Joined the October Marathon</li><li>Became consistent on LinkedIn</li><li>Now a LinkedIn consultant, and on our core team</li></ul>
+        <div class="rs-who"><span class="rs-f"><img src="assets/faces/revathi.png" alt=""></span><span><b>Revathi</b><small>Data Analyst</small></span></div>
+      </article>
+      <article class="rs-c rs-c--blue">
+        <span class="rs-tag">Recruiter calls</span>
+        <h3>Recruiters started calling.</h3>
+        <ul class="rs-path"><li>Joined the October Marathon</li><li>Gained 100+ new followers</li><li>Two recruiters called about Data Analyst roles</li></ul>
+        <div class="rs-who"><span class="rs-f"><img src="assets/faces/saranya.png" alt=""></span><span><b>Saranya</b><small>IT Business Analyst</small></span></div>
+      </article>
+      <article class="rs-c">
+        <span class="rs-tag">Job opportunities</span>
+        <h3>Two job opportunities through LinkedIn.</h3>
+        <ul class="rs-path"><li>Joined the October Marathon</li><li>Learnt what to post, and how</li><li>LinkedIn brought two job opportunities</li></ul>
+        <div class="rs-who"><span class="rs-f"><img src="assets/faces/rohith.png" alt=""></span><span><b>Rohith</b><small>BI Analyst</small></span></div>
+      </article>
+      <article class="rs-c">
+        <span class="rs-tag">Profile audits</span>
+        <h3>Now doing LinkedIn profile audits.</h3>
+        <ul class="rs-path"><li>Joined the October Marathon</li><li>Started doing LinkedIn profile audits</li><li>Now help others improve their profiles</li></ul>
+        <div class="rs-who"><span class="rs-f"><img src="assets/faces/ganapati.png" alt=""><img src="assets/faces/harsh.png" alt=""></span><span><b>Ganapati and Harsh</b><small>October members</small></span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -854,8 +883,13 @@ n.addEventListener('focusout',function(e){if(!n.contains(e.relatedTarget))set(fa
 let on=true;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>on=false,{once:true,passive:true}));
 const go=()=>on&&t.scrollIntoView({behavior:'instant'});
 addEventListener('load',()=>[0,300,900,1800,3000].forEach(ms=>setTimeout(go,ms)))})();
-/* October results: soft glow follows the pointer */
-document.querySelectorAll('.ra-c').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+/* October results: arrows move the slider one card at a time */
+(()=>{const l=document.querySelector('.rs-list'),b=document.querySelectorAll('.rs-nav button'),c=[...l.children];let goal=null,t;
+const step=()=>c[1].offsetLeft-c[0].offsetLeft,at=()=>Math.round(l.scrollLeft/step()),last=()=>Math.ceil((l.scrollWidth-l.clientWidth)/step());
+const upd=()=>{b[0].disabled=l.scrollLeft<8;b[1].disabled=l.scrollLeft>l.scrollWidth-l.clientWidth-8;l.classList.toggle('end',b[1].disabled);clearTimeout(t);t=setTimeout(()=>goal=null,200)};
+b.forEach(e=>e.addEventListener('click',()=>{goal=Math.min(last(),Math.max(0,(goal??at())+ +e.dataset.d));
+l.scrollTo({left:c[goal].offsetLeft-c[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
+l.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 </script>
 </body>
 </html>
