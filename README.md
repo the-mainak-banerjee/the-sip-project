@@ -67,10 +67,10 @@ All video tiles are design placeholders right now. Each one shows a play button,
 
 | Page | Section | Video | Length |
 |---|---|---|---|
-| Home | Results (`#results`, `.rt--video`) | Mohammed's story | 1:24 |
+| Home | Results (`#results`, `.rt--video`) | Mohamed's story | 1:24 |
 | Home | Results (`#results`, `.rt--video`) | Rohith's story | 1:05 |
 | Home | Results (`#results`, `.rt--video`) | Saranya's story | 1:38 |
-| Programmes | Stories (`#stories`, `.vid`) | Mohammed's story | 1:24 |
+| Programmes | Stories (`#stories`, `.vid`) | Mohamed's story | 1:24 |
 | Programmes | Stories (`#stories`, `.vid`) | Saranya's story | 1:38 |
 | Programmes | Stories (`#stories`, `.vid`) | Rohith's story | 1:05 |
 | Reputation Tribe | What members say (`#voices`, `.tw-vid`, centre of the top row) | Aryan Pokhriyal's video testimonial | – |
