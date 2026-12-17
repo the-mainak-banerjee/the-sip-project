@@ -99,7 +99,12 @@ The form only checks the fields and then shows a thank-you message. **Nothing is
 
 The Personal Branding Cohort page has no application form yet. The "Applications open on 7 December 2026" card in `#apply` is where the form (or a link to it) should go when applications open.
 
-### 4. Before going live
+### 4. LinkedIn Marathon seats and names (`linkedin-marathon.html`)
+
+- [ ] **Seats taken:** change `data-taken` on `#seats-live` (now 20 of 50). The hero seat map and the price counter both follow it. Wire it to the registration backend when you can.
+- [ ] **Who has booked:** add people to the `JOINED` list in the seats script, newest first: `{name, role, city}`. Only add people who agreed to be named. The faces line under the hero buttons appears from 3 names, the moving "Seats booked" row from 10.
+
+### 5. Before going live
 
 - [ ] Add SEO meta: description, Open Graph image, favicon (use `assets/tsi-mark.svg`)
 - [ ] Use `next/image` for the photos (the faces are PNGs; convert them to WebP/AVIF)
