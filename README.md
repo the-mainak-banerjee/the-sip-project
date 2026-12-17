@@ -102,7 +102,7 @@ The Personal Branding Cohort page has no application form yet. The "Applications
 ### 4. LinkedIn Marathon seats and names (`linkedin-marathon.html`)
 
 - [ ] **Seats taken:** change `data-taken` on `#seats-live` (now 20 of 50). The hero seat map and the price counter both follow it. Wire it to the registration backend when you can.
-- [ ] **Who has booked:** add people to the `JOINED` list in the seats script, newest first: `{name, role, city}`. Only add people who agreed to be named. The faces line under the hero buttons appears from 3 names, the moving "Seats booked" row from 10.
+- [ ] **Who has booked:** add people to the `JOINED` list in the seats script, newest first: `{name, role, city}`. Only add people who agreed to be named. The moving "Seats booked" row at the bottom of the hero appears from 10 names.
 
 ### 5. Before going live
 

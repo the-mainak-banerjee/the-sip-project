@@ -412,12 +412,8 @@ h1,h2,h3{letter-spacing:-.03em}
 .nm-av{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-family:var(--display);font-weight:700;font-size:15px;flex:none;background:var(--accent);color:#fff}
 .nm-av.sm{width:26px;height:26px;font-size:11px}
 .nm-av.c1{background:var(--ink)}.nm-av.c2{background:var(--lime);color:var(--ink)}.nm-av.c3{background:#2C83DB}.nm-av.c4{background:var(--accent-dk)}
-.nm-st{display:inline-flex}.nm-st .nm-av{box-shadow:0 0 0 2px var(--paper)}.nm-st .nm-av+.nm-av{margin-left:-9px}
-.nm-line{display:flex;align-items:center;gap:12px;margin-top:22px}
-.nm-line p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.4}.nm-line b{color:var(--ink)}
-.nm-line + .hv-gate{margin-top:12px}
 .nm-tk{display:flex;align-items:center;gap:16px;max-width:var(--wrap);margin:40px auto -24px;padding:0 40px;box-sizing:border-box}
-.nm-tk[hidden],.nm-line[hidden]{display:none}
+.nm-tk[hidden]{display:none}
 .nm-tkl{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .nm-tkv{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .nm-tkt{display:flex;gap:10px;width:max-content;animation:nmt 60s linear infinite}
@@ -554,7 +550,7 @@ h1,h2,h3{letter-spacing:-.03em}
         <h1 class="hv-h hv-h--pass" style="margin-top:12px"><span>Thirty days to become visible</span><span>to <mark>the people who matter.</mark></span></h1>
         <p class="hv-sub">Your positioning, your profile, your content and your network, built live over six Saturdays, with assignments and somebody checking in.</p>
         <div class="hv-btns"><a class="btn btn--accent" href="#apply">Join LinkedIn Marathon</a><a class="btn btn--ghost" href="#happens">See the schedule</a></div>
-        <div class="nm-line" id="nm-line" hidden><span class="nm-st" id="nm-st"></span><p><b id="nm-names"></b> <span id="nm-rest"></span></p></div><p class="hv-gate"><span class="hv-gate-pct">10% off</span><span>Groups of 2 or more get an extra 10% off.</span></p>
+        <p class="hv-gate"><span class="hv-gate-pct">10% off</span><span>Groups of 2 or more get an extra 10% off.</span></p>
       </div>
       <div class="pass-wrap">
         <div class="pass-back" aria-hidden="true"></div>
@@ -952,17 +948,13 @@ document.getElementById('seats-num').textContent=taken+' of '+total+' seats take
 document.getElementById('seats-sub').textContent=left?left+' left':'All seats taken';
 const map=document.getElementById('seatmap');if(map){map.innerHTML='<i class="on"></i>'.repeat(taken)+'<i></i>'.repeat(left);map.setAttribute('aria-label',taken+' of '+total+' seats taken');
 document.getElementById('seatcap-taken').textContent=taken+' of '+total+' seats';document.getElementById('seatcap-left').textContent=left?left+' left':'All seats taken'}})();
-/* who has booked: add people here (only those who agreed to be named), newest first. The faces line shows from 3 names, the moving row from 10 */
+/* who has booked: add people here (only those who agreed to be named), newest first. The moving row shows from 10 names */
 const JOINED=[
   // {name:'First name', role:'Role', city:'City'},
 ];
-(()=>{const box=document.getElementById('seats-live'),taken=box?+box.dataset.taken||0:0,J=JOINED.filter(p=>p&&p.name);if(J.length<3)return;
+(()=>{const J=JOINED.filter(p=>p&&p.name);if(J.length<10)return;
 const av=(p,i,sm)=>{const a=document.createElement('span');a.className='nm-av c'+(i%5)+(sm?' sm':'');a.textContent=p.name.trim()[0].toUpperCase();a.setAttribute('aria-hidden','true');return a};
-J.slice(0,5).forEach((p,i)=>document.getElementById('nm-st').append(av(p,i)));
-const first=J.slice(0,3).map(p=>p.name.trim()),others=Math.max(taken,J.length)-3;
-document.getElementById('nm-names').textContent=first.slice(0,2).join(', ')+(others>0?', '+first[2]+' and '+others+(others===1?' other':' others'):' and '+first[2]);
-document.getElementById('nm-rest').textContent='have booked their seats.';document.getElementById('nm-line').hidden=false;
-if(J.length<10)return;const t=document.getElementById('nm-tkt');
+const t=document.getElementById('nm-tkt');
 [0,1].forEach(k=>J.forEach((p,i)=>{const c=document.createElement('span');c.className='nm-chip';if(k)c.setAttribute('aria-hidden','true');const b=document.createElement('b');b.textContent=p.name;c.append(av(p,i,1),b,document.createTextNode([p.role,p.city].filter(Boolean).join(', ')));t.append(c)}));
 document.getElementById('nm-tk').hidden=false})();
 
